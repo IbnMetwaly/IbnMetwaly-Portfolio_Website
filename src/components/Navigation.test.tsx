@@ -49,6 +49,18 @@ describe('Navigation component', () => {
     expect(downloadLink).toHaveAttribute('download', 'Khalid_Metwaly_CV.pdf');
   });
 
+  it('opens qualifications by activation and closes with Escape', async () => {
+    render(<BrowserRouter><ThemeProvider><Navigation /></ThemeProvider></BrowserRouter>);
+    const button = screen.getByRole('button', { name: 'nav.qualificationsGroup' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: 'nav.certifications' })).toBeInTheDocument();
+    fireEvent.keyDown(button, { key: 'Escape' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
+  });
+
   it('should close the mobile menu when resizing to desktop view', async () => {
     // Set initial viewport to mobile
     window.innerWidth = 768;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibnmetwaly-portfolio-website.vercel.app/sitemap.xml
+Sitemap: https://www.ibnmetwaly.com/sitemap.xml

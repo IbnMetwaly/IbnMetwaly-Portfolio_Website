@@ -1,43 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { TrendingUp, BookOpen, Award, Users } from 'lucide-react';
 
 import SEO from '../components/SEO';
-// Animated Counter Component
-function AnimatedCounter({ end, duration = 2000, suffix = '' }: { end: number; duration?: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    let startTime: number;
-    let animationFrame: number;
-
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-
-      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      setCount(Math.floor(end * easeOutQuart));
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
-      } else {
-        setCount(end);
-      }
-    };
-
-    animationFrame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [isInView, end, duration]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-}
-
 export default function Home() {
   const { t } = useTranslation();
 
@@ -49,29 +16,25 @@ export default function Home() {
   const stats = [
     {
       icon: TrendingUp,
-      value: 96.5,
-      suffix: '%',
+      value: t('home.stats.attainment.value'),
       label: t('home.stats.attainment.label'),
       subtitle: t('home.stats.attainment.subtitle')
     },
     {
       icon: BookOpen,
-      value: 68,
-      suffix: 'K+',
+      value: t('home.stats.stories.value'),
       label: t('home.stats.stories.label'),
       subtitle: t('home.stats.stories.subtitle')
     },
     {
       icon: Users,
-      value: 13,
-      suffix: '+',
+      value: t('home.stats.experience.value'),
       label: t('home.stats.experience.label'),
       subtitle: t('home.stats.experience.subtitle')
     },
     {
       icon: Award,
-      value: 1,
-      suffix: 'st',
+      value: t('home.stats.ranking.value'),
       label: t('home.stats.ranking.label'),
       subtitle: t('home.stats.ranking.subtitle')
     }
@@ -114,13 +77,13 @@ export default function Home() {
               variants={fadeInUp}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="font-latin text-hero md:text-h1-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-teal-400 dark:from-primary-400 dark:to-teal-300 mb-md">
+              <h1 className="font-latin rtl:font-arabic text-hero-mobile md:text-hero font-bold text-primary-600 dark:text-primary-400 mb-md">
                 {t('home.hero.name')}
               </h1>
-              <h2 className="font-latin text-h2 md:text-h2-mobile font-semibold text-primary-600 dark:text-primary-400 mb-md">
+              <h2 className="font-latin rtl:font-arabic text-h2-mobile md:text-h2 font-semibold text-primary-600 dark:text-primary-400 mb-md">
                 {t('home.hero.title')}
               </h2>
-              <p className="font-latin text-body-large text-neutral-700 dark:text-neutral-300 mb-xl">
+              <p className="font-latin rtl:font-arabic text-body-large text-neutral-700 dark:text-neutral-300 mb-xl">
                 {t('home.hero.subtitle')}
               </p>
               <div className="flex flex-wrap gap-md">
@@ -180,8 +143,8 @@ export default function Home() {
                 className="bg-neutral-50 dark:bg-background-dark-elevated p-xl rounded-lg text-center hover:scale-[1.02] hover:-translate-y-1 hover:shadow-xl-light dark:hover:shadow-lg-dark transition-all duration-normal"
               >
                 <stat.icon className="w-16 h-16 mx-auto mb-md text-primary-500 dark:text-primary-400" />
-                <div className="text-hero font-bold text-primary-600 dark:text-primary-400 mb-sm">
-                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
+                <div className="text-h1-mobile lg:text-h1 font-bold text-primary-600 dark:text-primary-400 mb-sm">
+                  {stat.value}
                 </div>
                 <div className="text-body font-medium text-neutral-900 dark:text-neutral-100 mb-xs">
                   {stat.label}
@@ -279,7 +242,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-3xl bg-gradient-to-br from-primary-500 to-primary-600 dark:from-primary-600 dark:to-primary-700 text-white">
+      <section className="py-3xl bg-gradient-to-br from-primary-600 to-primary-700 text-white">
         <div className="max-w-container mx-auto px-lg text-center">
           <motion.h2
             initial="hidden"

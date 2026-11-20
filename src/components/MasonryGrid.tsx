@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { cn } from '../lib/utils';
 
 interface MasonryGridProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -18,7 +18,7 @@ interface MasonryGridProps extends React.HTMLAttributes<HTMLDivElement> {
 const MasonryGrid = React.forwardRef<HTMLDivElement, MasonryGridProps>(
     ({ className, columns = 3, gap = 4, children, ...props }, ref) => {
         // Animation variants for child elements
-        const cardVariants = {
+        const cardVariants: Variants = {
             hidden: { opacity: 0, y: 20 },
             visible: {
                 opacity: 1,

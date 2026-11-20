@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Moon, Sun, Menu, X, Globe, Download } from 'lucide-react';
@@ -18,6 +18,7 @@ export default function Navigation() {
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,6 +63,12 @@ export default function Navigation() {
 
   return (
     <nav
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isMobileMenuOpen) {
+          setIsMobileMenuOpen(false);
+          mobileMenuButton.current?.focus();
+        }
+      }}
       className={`fixed top-0 ${i18n.language === 'ar' ? 'right-0 left-0' : 'left-0 right-0'} z-50 transition-all duration-normal ${isScrolled
         ? 'bg-white/90 dark:bg-background-dark-page/90 backdrop-blur-xl shadow-sm-light dark:shadow-sm-dark'
         : 'bg-white/80 dark:bg-background-dark-page/80 backdrop-blur-md'
@@ -204,9 +211,12 @@ export default function Navigation() {
 
             {/* Mobile Menu Button */}
             <button
+              ref={mobileMenuButton}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden w-10 h-10 flex items-center justify-center rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors duration-fast"
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={i18n.language === 'ar' ? (isMobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة') : (isMobileMenuOpen ? 'Close menu' : 'Open menu')}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -218,6 +228,7 @@ export default function Navigation() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -235,6 +246,7 @@ export default function Navigation() {
                 >
                   <Link
                     to={link.path}
+                    aria-current={location.pathname === link.path ? 'page' : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`block px-4 py-3 rounded-md font-medium transition-colors duration-fast ${location.pathname === link.path
                       ? 'bg-primary-50 dark:bg-primary-900 text-primary-600 dark:text-primary-400'

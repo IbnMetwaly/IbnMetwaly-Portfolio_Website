@@ -22,15 +22,19 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setSubmitStatus(null);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
 
     try {
       // Form submission logic using standard fetch to avoid missing supabase module dependency
       const response = await fetch('https://yvuaka9diyhj4flq.supabase.co/functions/v1/contact-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
+        signal: controller.signal
       });
       if (!response.ok) throw new Error('Failed to send message');
 
@@ -40,6 +44,7 @@ export default function Contact() {
       console.error('Contact form error:', error);
       setSubmitStatus('error');
     } finally {
+      window.clearTimeout(timeout);
       setIsSubmitting(false);
     }
   };
@@ -95,7 +100,7 @@ export default function Contact() {
               className="lg:col-span-2"
             >
               <h2 className="text-h2 font-bold text-neutral-900 dark:text-neutral-100 mb-xl">{t('contact.form.submit')}</h2>
-              <form onSubmit={handleSubmit} className="space-y-lg">
+              <form onSubmit={handleSubmit} className="space-y-lg" aria-busy={isSubmitting}>
                 <div>
                   <label htmlFor="name" className="block text-body font-medium text-neutral-900 dark:text-neutral-100 mb-xs">
                     {t('contact.form.name')}
@@ -162,9 +167,10 @@ export default function Contact() {
 
                 {submitStatus && (
                   <div
+                    role={submitStatus === 'success' ? 'status' : 'alert'}
                     className={`p-lg rounded-md ${submitStatus === 'success'
-                        ? 'bg-semantic-success/10 text-semantic-success'
-                        : 'bg-semantic-error/10 text-semantic-error'
+                        ? 'bg-semantic-success/10 text-green-800 dark:text-green-300'
+                        : 'bg-semantic-error/10 text-red-800 dark:text-red-300'
                       }`}
                   >
                     {submitStatus === 'success'

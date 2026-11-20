@@ -33,6 +33,18 @@ img {
   object-position: top;
 }
 
+html[lang="ar"] body {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .fixed {
   position: fixed;
 }

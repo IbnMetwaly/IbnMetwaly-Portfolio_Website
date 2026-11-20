@@ -13,7 +13,7 @@ type SEOProps = {
 
 function getAbsoluteUrl(path: string) {
   if (/^https?:\/\//i.test(path)) return path;
-  return `${window.location.origin}${path.startsWith('/') ? path : `/${path}`}`;
+  return `https://www.ibnmetwaly.com${path.startsWith('/') ? path : `/${path}`}`;
 }
 
 function upsertMeta(attribute: 'name' | 'property', key: string, content: string) {
