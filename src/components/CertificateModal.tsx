@@ -10,13 +10,54 @@ interface CertificateModalProps {
     onOpenChange?: (open: boolean) => void;
 }
 
+const imageFile = /\.(avif|gif|jpe?g|png|webp)(?:[?#]|$)/i;
+
+function CertificatePreview({ certificateUrl }: { certificateUrl: string }) {
+    const { i18n, t } = useTranslation();
+    const arabic = i18n.language.startsWith('ar');
+    const [zoomed, setZoomed] = React.useState(false);
+    const [unavailable, setUnavailable] = React.useState(false);
+    const fileUrl = certificateUrl.split('#')[0];
+
+    if (!imageFile.test(fileUrl)) {
+        return (
+            <div className="flex min-h-0 flex-1 flex-col">
+                <iframe src={fileUrl + '#view=Fit&toolbar=1&navpanes=0'}
+                    title={t('nav.viewCertificate')} className="min-h-0 w-full flex-1 border-0"
+                    sandbox="allow-scripts allow-same-origin" />
+                <a href={fileUrl} target="_blank" rel="noopener noreferrer"
+                    className="shrink-0 self-center px-4 py-2 text-sm underline">
+                    {arabic ? 'فتح ملف PDF في علامة تبويب جديدة' : 'Open PDF in a new tab'}
+                </a>
+            </div>
+        );
+    }
+
+    if (unavailable) return (
+        <p role="status" className="grid flex-1 place-items-center p-4 text-center">
+            {arabic ? 'معاينة الشهادة غير متاحة.' : 'Certificate preview unavailable.'}
+        </p>
+    );
+
+    return (
+        <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex shrink-0 justify-center border-b px-3 py-2 dark:border-neutral-800">
+                <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(value => !value)}
+                    className="rounded-md border px-3 py-1.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 dark:border-neutral-700">
+                    {arabic ? 'تكبير' : 'Zoom in'}
+                </button>
+            </div>
+            <div tabIndex={zoomed ? 0 : undefined} className="min-h-0 flex-1 overflow-auto bg-neutral-100 dark:bg-neutral-900">
+                <img src={fileUrl} alt={arabic ? 'صورة الشهادة' : 'Certificate scan'}
+                    onError={() => setUnavailable(true)} className="block max-w-none object-contain"
+                    style={{ width: zoomed ? '175%' : '100%', height: zoomed ? '175%' : '100%' }} />
+            </div>
+        </div>
+    );
+}
+
 export default function CertificateModal({ certificateUrl, trigger, open, onOpenChange }: CertificateModalProps) {
     const { t } = useTranslation();
-
-    // Append #toolbar=0&navpanes=0&scrollbar=0 to hide default PDF viewer controls/download options
-    const secureUrl = certificateUrl.includes('#')
-        ? certificateUrl
-        : `${certificateUrl}#toolbar=0&navpanes=0&scrollbar=0`;
 
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -39,15 +80,7 @@ export default function CertificateModal({ certificateUrl, trigger, open, onOpen
                         </Dialog.Close>
                     </div>
 
-                    {/* Iframe for PDF */}
-                    <div className="flex-1 w-full bg-neutral-100 dark:bg-neutral-900 relative" onContextMenu={(e) => e.preventDefault()}>
-                        <iframe
-                            src={secureUrl}
-                            className="absolute inset-0 w-full h-full border-0"
-                            title={t('nav.viewCertificate')}
-                            sandbox="allow-scripts allow-same-origin"
-                        />
-                    </div>
+                    <CertificatePreview key={certificateUrl} certificateUrl={certificateUrl} />
                 </Dialog.Content>
             </Dialog.Portal>
         </Dialog.Root>

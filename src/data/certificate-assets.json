@@ -1,0 +1,251 @@
+{
+  "licenses": [
+    {
+      "path": "Qualifications/Licenses/Educational Leadership License_MoE_2025.png",
+      "en": "Educational Leadership License",
+      "ar": "رخصة القيادة التعليمية",
+      "enIssuer": "Ministry of Education - UAE",
+      "arIssuer": "وزارة التربية والتعليم - الإمارات",
+      "year": "2025"
+    },
+    {
+      "path": "Qualifications/Licenses/Teachers License_MoE_2022.png",
+      "en": "Teacher's License",
+      "ar": "رخصة المعلم",
+      "enIssuer": "Ministry of Education - UAE",
+      "arIssuer": "وزارة التربية والتعليم - الإمارات",
+      "year": "2022"
+    }
+  ],
+  "core": [
+    {
+      "path": "Qualifications/Certificates/eProve eleot 2.0_2021.jpg",
+      "en": "eProve eleot 2.0 Observation Tool",
+      "ar": "أداة ملاحظة eProve eleot 2.0",
+      "enIssuer": "Cognia",
+      "arIssuer": "كوجنيا",
+      "year": "2021"
+    },
+    {
+      "path": "Qualifications/Licenses/TAFL_ICT_2012.jpg",
+      "en": "Teaching Arabic as a Foreign Language",
+      "ar": "تدريس اللغة العربية للناطقين بغيرها",
+      "enIssuer": "International Center for Teaching Arabic",
+      "arIssuer": "المركز الدولي لتعليم اللغة العربية",
+      "year": "2012"
+    },
+    {
+      "path": "Qualifications/Certificates/Teaching Basic Language Skills_2017.jpg",
+      "en": "Basic Skills in Learning Arabic Language",
+      "ar": "المهارات الأساسية في تعلم اللغة العربية",
+      "enIssuer": "National Teachers Academy",
+      "arIssuer": "أكاديمية المعلمين الوطنية",
+      "year": "2018"
+    },
+    {
+      "path": "Qualifications/Licenses/Teaching Certificate_2015.png",
+      "en": "Pedagogy and Teaching Skills",
+      "ar": "التربية ومهارات التدريس",
+      "enIssuer": "Ain Shams University",
+      "arIssuer": "جامعة عين شمس",
+      "year": "2015"
+    }
+  ],
+  "development": [
+    {
+      "path": "Qualifications/Certificates/Kagan Coop_2024.png",
+      "en": "Kagan Cooperative Learning Strategies",
+      "ar": "استراتيجيات التعلم التعاوني كاغان",
+      "enIssuer": "Kagan Publishing & PD",
+      "arIssuer": "كاغان للنشر والتطوير المهني",
+      "year": "2024"
+    },
+    {
+      "path": "Qualifications/Certificates/IB - PYP/Investigating Inquiry_CAT3_2022.png",
+      "en": "Investigating Inquiry (Category 3)",
+      "ar": "استقصاء الاستفسار (الفئة 3)",
+      "enIssuer": "IB Global Center",
+      "arIssuer": "مركز البكالوريا الدولية العالمي",
+      "year": "2022"
+    },
+    {
+      "path": "Qualifications/Certificates/IB - PYP/Local & Global Inquirers_CAT2_2022.png",
+      "en": "Local and Global Inquirers (Category 2)",
+      "ar": "الباحثون المحليون والعالميون (الفئة 2)",
+      "enIssuer": "IB Global Center",
+      "arIssuer": "مركز البكالوريا الدولية العالمي",
+      "year": "2022"
+    },
+    {
+      "path": "Qualifications/Certificates/IB - PYP/PYP Arabic Concept Based_2018.png",
+      "en": "PYP Arabic Concept Based",
+      "ar": "اللغة العربية المفاهيمية في برنامج السنوات الابتدائية",
+      "enIssuer": "National Teachers Academy",
+      "arIssuer": "أكاديمية المعلمين الوطنية",
+      "year": "2018"
+    },
+    {
+      "path": "Qualifications/Certificates/IB - PYP/MPYPH_CAT1_2017.png",
+      "en": "Making PYP Happen in Classroom (Category 1)",
+      "ar": "تطبيق برنامج السنوات الابتدائية في الفصل (الفئة 1)",
+      "enIssuer": "IB Global Center",
+      "arIssuer": "مركز البكالوريا الدولية العالمي",
+      "year": "2017"
+    },
+    {
+      "path": "Qualifications/Certificates/CIC_2010.jpg",
+      "en": "English Conversation Course",
+      "ar": "دورة المحادثة الإنجليزية",
+      "enIssuer": "Canadian International College in Cairo",
+      "arIssuer": "الكلية الكندية الدولية بالقاهرة",
+      "year": "2010"
+    }
+  ],
+  "additional": [
+    {
+      "path": "Qualifications/Certificates/AAL Teaching_2019.png",
+      "en": "Teaching Arabic as an Additional Language",
+      "ar": "تدريس العربية لغةً إضافية",
+      "year": "2019"
+    },
+    {
+      "path": "Qualifications/Certificates/AI Fluency for Educators_2026.jpg",
+      "en": "AI Fluency for Educators",
+      "ar": "التمكّن من الذكاء الاصطناعي للمعلمين",
+      "year": "2026"
+    },
+    {
+      "path": "Qualifications/Certificates/Badge_Canva_Teacher Essentials.png",
+      "en": "Canva Teacher Essentials Badge",
+      "ar": "شارة أساسيات Canva للمعلمين"
+    },
+    {
+      "path": "Qualifications/Certificates/Badge_Common Sense Educator.png",
+      "en": "Common Sense Educator Badge",
+      "ar": "شارة Common Sense Educator"
+    },
+    {
+      "path": "Qualifications/Certificates/Badge_Seesaw Pioneer.png",
+      "en": "Seesaw Pioneer Badge",
+      "ar": "شارة Seesaw Pioneer"
+    },
+    {
+      "path": "Qualifications/Certificates/Basic Fire Safety_2024.png",
+      "en": "Basic Fire Safety",
+      "ar": "أساسيات السلامة من الحرائق",
+      "year": "2024"
+    },
+    {
+      "path": "Qualifications/Certificates/Canva_Teacher Essentials_2025.jpg",
+      "en": "Canva Teacher Essentials",
+      "ar": "أساسيات Canva للمعلمين",
+      "year": "2025"
+    },
+    {
+      "path": "Qualifications/Certificates/Canva_Teacher Essentials_2026.jpg",
+      "en": "Canva Teacher Essentials",
+      "ar": "أساسيات Canva للمعلمين",
+      "year": "2026"
+    },
+    {
+      "path": "Qualifications/Certificates/Conveying_Confidence_A_Solution_Engineers_Guide-1.png",
+      "en": "Conveying Confidence: A Solution Engineer’s Guide",
+      "ar": "إظهار الثقة: دليل مهندس الحلول"
+    },
+    {
+      "path": "Qualifications/Certificates/Create_and_Deliver_Standout_Technical_Presentations-1.png",
+      "en": "Create and Deliver Standout Technical Presentations",
+      "ar": "إعداد وتقديم عروض تقنية مميزة"
+    },
+    {
+      "path": "Qualifications/Certificates/Creative_Problem_Solving_for_Technologists-1.png",
+      "en": "Creative Problem Solving for Technologists",
+      "ar": "الحل الإبداعي للمشكلات للعاملين في التقنية"
+    },
+    {
+      "path": "Qualifications/Certificates/Data Analysis_2022.jpg",
+      "en": "Data Analysis",
+      "ar": "تحليل البيانات",
+      "year": "2022"
+    },
+    {
+      "path": "Qualifications/Certificates/First Aid_2019.png",
+      "en": "First Aid",
+      "ar": "الإسعافات الأولية",
+      "year": "2019"
+    },
+    {
+      "path": "Qualifications/Certificates/How to Be a Distance Educator_2020.png",
+      "en": "How to Be a Distance Educator",
+      "ar": "التدريس عن بُعد",
+      "year": "2020"
+    },
+    {
+      "path": "Qualifications/Certificates/How to Develop an eLearning Lesson_2020.png",
+      "en": "How to Develop an eLearning Lesson",
+      "ar": "تصميم درس للتعلّم الإلكتروني",
+      "year": "2020"
+    },
+    {
+      "path": "Qualifications/Certificates/Improving_Your_Leadership_Communications-1.png",
+      "en": "Improving Your Leadership Communications",
+      "ar": "تطوير مهارات التواصل القيادي"
+    },
+    {
+      "path": "Qualifications/Certificates/Kam Kalima_2023.jpg",
+      "en": "Kam Kalima",
+      "ar": "كم كلمة",
+      "year": "2023"
+    },
+    {
+      "path": "Qualifications/Certificates/MagicSchool_2025.jpg",
+      "en": "MagicSchool",
+      "ar": "MagicSchool",
+      "year": "2025"
+    },
+    {
+      "path": "Qualifications/Certificates/Measuring_Learning_Effectiveness_2024-1.png",
+      "en": "Measuring Learning Effectiveness",
+      "ar": "قياس فاعلية التعلّم",
+      "year": "2024"
+    },
+    {
+      "path": "Qualifications/Certificates/Presentation_Tips_for_Pitching_to_Investors-1.png",
+      "en": "Presentation Tips for Pitching to Investors",
+      "ar": "نصائح لعرض الأفكار على المستثمرين"
+    },
+    {
+      "path": "Qualifications/Certificates/Presenting_Technical_Information_with_Stories-1.png",
+      "en": "Presenting Technical Information with Stories",
+      "ar": "عرض المعلومات التقنية من خلال القصص"
+    },
+    {
+      "path": "Qualifications/Certificates/Quizizz Game Changer_2025.jpg",
+      "en": "Quizizz Game Changer",
+      "ar": "Quizizz Game Changer",
+      "year": "2025"
+    },
+    {
+      "path": "Qualifications/Certificates/RadioShak_2012.jpg",
+      "en": "RadioShack Training",
+      "ar": "تدريب RadioShack",
+      "year": "2012"
+    },
+    {
+      "path": "Qualifications/Certificates/Seesaw Pioneer 2021.png",
+      "en": "Seesaw Pioneer",
+      "ar": "Seesaw Pioneer",
+      "year": "2021"
+    },
+    {
+      "path": "Qualifications/Certificates/Visual_Storytelling_in_PowerPoint-1.png",
+      "en": "Visual Storytelling in PowerPoint",
+      "ar": "السرد البصري باستخدام PowerPoint"
+    },
+    {
+      "path": "Qualifications/Certificates/micro1_AI Tools.jpg",
+      "en": "AI Tools",
+      "ar": "أدوات الذكاء الاصطناعي"
+    }
+  ]
+}
