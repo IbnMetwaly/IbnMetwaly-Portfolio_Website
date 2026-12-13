@@ -27,9 +27,8 @@ test('38 distinct files, feature order, newest-first gallery, and working zoom',
     'Educational Leadership License', 'Teaching Arabic as a Foreign Language', 'Pedagogy and Teaching Skills',
   ]);
   expect(grid.getAllByRole('img')).toHaveLength(32);
-  const years = grid.getAllByRole('heading', { level: 3 }).map(node =>
-    Number(allAssets.find(item => item.en === node.textContent)?.year ?? 0)
-  );
+  const years = grid.getAllByRole('article').map(card => Number(card.querySelector('bdi')?.textContent ?? 0));
+  expect(years.every(year => year >= 2000)).toBe(true);
   expect(years).toEqual([...years].sort((a, b) => b - a));
   expect(grid.getAllByRole('img').every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
   expect(grid.queryByRole('button', { name: /Teaching Arabic as a Foreign Language/i })).toBeNull();

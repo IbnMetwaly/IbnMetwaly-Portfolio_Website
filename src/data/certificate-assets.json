@@ -150,17 +150,20 @@
     {
       "path": "Qualifications/Certificates/Conveying_Confidence_A_Solution_Engineers_Guide-1.png",
       "en": "Conveying Confidence: A Solution Engineer’s Guide",
-      "ar": "إظهار الثقة: دليل مهندس الحلول"
+      "ar": "إظهار الثقة: دليل مهندس الحلول",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/Create_and_Deliver_Standout_Technical_Presentations-1.png",
       "en": "Create and Deliver Standout Technical Presentations",
-      "ar": "إعداد وتقديم عروض تقنية مميزة"
+      "ar": "إعداد وتقديم عروض تقنية مميزة",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/Creative_Problem_Solving_for_Technologists-1.png",
       "en": "Creative Problem Solving for Technologists",
-      "ar": "الحل الإبداعي للمشكلات للعاملين في التقنية"
+      "ar": "الحل الإبداعي للمشكلات للعاملين في التقنية",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/Data Analysis_2022.jpg",
@@ -189,7 +192,8 @@
     {
       "path": "Qualifications/Certificates/Improving_Your_Leadership_Communications-1.png",
       "en": "Improving Your Leadership Communications",
-      "ar": "تطوير مهارات التواصل القيادي"
+      "ar": "تطوير مهارات التواصل القيادي",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/Kam Kalima_2023.jpg",
@@ -212,12 +216,14 @@
     {
       "path": "Qualifications/Certificates/Presentation_Tips_for_Pitching_to_Investors-1.png",
       "en": "Presentation Tips for Pitching to Investors",
-      "ar": "نصائح لعرض الأفكار على المستثمرين"
+      "ar": "نصائح لعرض الأفكار على المستثمرين",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/Presenting_Technical_Information_with_Stories-1.png",
       "en": "Presenting Technical Information with Stories",
-      "ar": "عرض المعلومات التقنية من خلال القصص"
+      "ar": "عرض المعلومات التقنية من خلال القصص",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/Quizizz Game Changer_2025.jpg",
@@ -240,12 +246,14 @@
     {
       "path": "Qualifications/Certificates/Visual_Storytelling_in_PowerPoint-1.png",
       "en": "Visual Storytelling in PowerPoint",
-      "ar": "السرد البصري باستخدام PowerPoint"
+      "ar": "السرد البصري باستخدام PowerPoint",
+      "year": "2025"
     },
     {
       "path": "Qualifications/Certificates/micro1_AI Tools.jpg",
       "en": "AI Tools",
-      "ar": "أدوات الذكاء الاصطناعي"
+      "ar": "أدوات الذكاء الاصطناعي",
+      "year": "2026"
     }
   ]
 }
