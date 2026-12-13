@@ -15,15 +15,24 @@ vi.mock('../components/SEO', () => ({ default: () => null }));
 
 afterEach(cleanup);
 
-test('38 files, no duplicate TAFL, and zoom starts at full view', async () => {
+test('38 distinct files, feature order, newest-first gallery, and working zoom', async () => {
   render(<Certifications />);
   const allAssets = Object.values(inventory).flat();
   expect(new Set(allAssets.map(({ path }) => path)).size).toBe(38);
   const grid = within(screen.getByTestId('credential-grid'));
-  expect(grid.getAllByRole('button', { name: /^View full size:/ })).toHaveLength(38);
-  expect(grid.getAllByRole('img')).toHaveLength(38);
+  const top = within(screen.getByRole('region', { name: 'Digital badges' }));
+  expect(top.getAllByRole('button', { name: /^View full size:/ })).toHaveLength(3);
+  const featured = within(screen.getByRole('region', { name: 'Featured credentials' }));
+  expect(featured.getAllByRole('heading', { level: 3 }).map(node => node.textContent)).toEqual([
+    'Educational Leadership License', 'Teaching Arabic as a Foreign Language', 'Pedagogy and Teaching Skills',
+  ]);
+  expect(grid.getAllByRole('img')).toHaveLength(32);
+  const years = grid.getAllByRole('heading', { level: 3 }).map(node =>
+    Number(allAssets.find(item => item.en === node.textContent)?.year ?? 0)
+  );
+  expect(years).toEqual([...years].sort((a, b) => b - a));
   expect(grid.getAllByRole('img').every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
-  expect(grid.getAllByRole('button', { name: /Teaching Arabic as a Foreign Language/i })).toHaveLength(1);
+  expect(grid.queryByRole('button', { name: /Teaching Arabic as a Foreign Language/i })).toBeNull();
   const inquirers = screen.getByRole('button', { name: /Local and Global Inquirers/i });
   fireEvent.click(inquirers);
   const image = await screen.findByRole('img', { name: 'Certificate scan' });
