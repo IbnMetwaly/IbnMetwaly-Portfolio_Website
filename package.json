@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm install --prefer-offline && vite",
-    "build": "pnpm install --prefer-offline && node -e \"require('fs').rmSync('node_modules/.vite-temp', { recursive: true, force: true })\" && tsc -b && vitest run src/tests/portfolio-revision.test.tsx && vite build && npm install --prefix scripts/testimonials --no-audit --no-fund --package-lock=false && node scripts/testimonials/build.mjs",
+    "build": "pnpm install --prefer-offline && node -e \"require('fs').rmSync('node_modules/.vite-temp', { recursive: true, force: true })\" && tsc -b && vitest run src/tests/portfolio-revision.test.tsx && vite build && npm install --prefix scripts/testimonials --no-audit --no-fund --package-lock=false && node scripts/testimonials/build.mjs && node scripts/preview-cv.mjs",
     "build:prod": "pnpm install --prefer-offline && node -e \"require('fs').rmSync('node_modules/.vite-temp', { recursive: true, force: true })\" && tsc -b && BUILD_MODE=prod vite build",
     "lint": "pnpm install --prefer-offline && eslint .",
     "preview": "pnpm install --prefer-offline && vite preview",

@@ -34,21 +34,45 @@
       "destination": "/index.html"
     }
   ],
-  "redirects": [
+  "headers": [
     {
       "source": "/cv/en.pdf",
-      "destination": "https://ibnmetwaly-portfolio-website-h28e8vwif-ibnmetwaly.vercel.app/en.pdf",
-      "permanent": false
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Khalid-Metwaly-en.pdf\"; filename*=UTF-8''Khalid%20Metwaly_2026.pdf"
+        }
+      ]
     },
     {
       "source": "/cv/ar.pdf",
-      "destination": "https://ibnmetwaly-portfolio-website-h28e8vwif-ibnmetwaly.vercel.app/ar.pdf",
-      "permanent": false
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Khalid-Metwaly-ar.pdf\"; filename*=UTF-8''%D8%AE%D8%A7%D9%84%D8%AF%20%D9%85%D8%AA%D9%88%D9%84%D9%8A_2026.pdf"
+        }
+      ]
     },
     {
       "source": "/Khalid_Metwaly_CV.pdf",
-      "destination": "https://ibnmetwaly-portfolio-website-h28e8vwif-ibnmetwaly.vercel.app/en.pdf",
-      "permanent": false
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Khalid-Metwaly-en.pdf\"; filename*=UTF-8''Khalid%20Metwaly_2026.pdf"
+        }
+      ]
     }
   ]
 }
