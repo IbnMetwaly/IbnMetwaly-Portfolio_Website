@@ -22,7 +22,9 @@ const sections = [
 ] as const;
 
 const blob = getVercelBlobUrl();
-const assetUrl = (path: string) => blob + '/' + path.split('/').map(encodeURIComponent).join('/');
+const assetUrl = (path: string) => path.startsWith('/images/certifications/')
+  ? path
+  : blob + '/' + path.split('/').map(encodeURIComponent).join('/');
 
 export default function Certifications() {
   const { t, i18n } = useTranslation();
