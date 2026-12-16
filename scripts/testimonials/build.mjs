@@ -1,18 +1,28 @@
 import sharp from 'sharp'
 import {createHash} from 'node:crypto'
-import {mkdir,readFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
 
 const assets=JSON.parse(await readFile(new URL('sources.json',import.meta.url),'utf8'))
 const dir='dist/testimonials'
 await mkdir(dir,{recursive:true})
+// Show original pixels only on the protected review branch. Keep release builds masked.
+const originalPreview=process.env.VERCEL_ENV==='preview' &&
+  process.env.VERCEL_GIT_COMMIT_REF==='preview/two-page-portfolio'
 // Rectangles are [top, bottom, left, right] percentages of the reviewed original.
-// Never ship a changed original, unmasked pixels under an overlay, or EXIF metadata.
+// Verify each source before generating either version.
 async function prepare({file,sha256,masks},index){
   const response=await fetch('https://yvuaka9diyhj4flq.public.blob.vercel-storage.com/Testimonials/'+file,{signal:AbortSignal.timeout(18000)})
   if(!response.ok)throw new Error('Source unavailable '+(index+1))
   const input=Buffer.from(await response.arrayBuffer())
   if(createHash('sha256').update(input).digest('hex')!==sha256)throw new Error('New review required for '+(index+1))
   const source=sharp(input)
+  if(originalPreview){
+    const output=await source.webp({lossless:true}).toBuffer()
+    const [before,after]=await Promise.all([input,output].map(data=>sharp(data).toColourspace('srgb').ensureAlpha().raw().toBuffer()))
+    if(!before.equals(after))throw new Error('Pixel mismatch for '+(index+1))
+    await writeFile(dir+'/'+(index+1)+'.webp',output)
+    return
+  }
   const {width,height}=await source.metadata()
   const layers=masks.map(([top,bottom,left=0,right=100])=>{
     const x=Math.floor(width*left/100),y=Math.floor(height*top/100)
@@ -23,4 +33,4 @@ async function prepare({file,sha256,masks},index){
 for(let i=0;i<assets.length;i+=5){
   await Promise.all(assets.slice(i,i+5).map((item,j)=>item && prepare(item,i+j)))
 }
-console.log('Verified and prepared testimonials:',assets.filter(Boolean).length)
+console.log(originalPreview?'Verified original testimonial pixels:':'Verified and prepared testimonials:',assets.filter(Boolean).length)

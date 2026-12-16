@@ -51,7 +51,7 @@ export default function Testimonials(){
   return <section className="pf-wash" id="testimonials" tabIndex={-1} aria-labelledby="voices">
     <div className="pf-wrap pf-block">
       <h2 className="pf-title" id="voices">{tr('Testimonials','بكلماتهم')}</h2>
-      <p className="pf-note">{tr('Original messages from our school community. Personal details have been removed.','رسائل أصلية من المجتمع المدرسي بعد حجب البيانات الشخصية.')}</p>
+      <p className="pf-note">{tr('Messages from students, families and colleagues.','رسائل من الطلاب وأولياء الأمور والزملاء.')}</p>
       <ul className="pf-voices">{messages.map(m=>{
         const by=m.id===6||m.id===7?tr('Student','طالب'):m.id>=8&&m.id<=14?tr('Colleague','زميل'):tr('Parent','ولي أمر')
         const name=by+' · '+label(m)
