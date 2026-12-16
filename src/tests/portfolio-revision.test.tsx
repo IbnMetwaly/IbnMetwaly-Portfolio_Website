@@ -31,13 +31,11 @@ describe('Two-page preview',()=>{
   it('links the ENS role to the project in both languages',async()=>{
     openPage('/journey')
     const link=await screen.findByText('Explore Preparing Future Writers')
+    expect(link.getAttribute('href')).toBe('https://aacens.wixsite.com/futurewriters')
     expect(link.closest('.pf-role')?.textContent).toContain('Emirates National School')
     await act(async()=>{await i18n.changeLanguage('ar')})
     const arabic=screen.getByText('استكشف مشروع إعداد كتّاب المستقبل')
-    expect(arabic.getAttribute('href')).toBe('/impact#preparing-future-writers')
-    fireEvent.click(arabic)
-    await waitFor(()=>expect(document.activeElement?.id).toBe('preparing-future-writers'))
-    expect(document.activeElement?.querySelector('a')?.getAttribute('href')).toBe('https://aacens.wixsite.com/futurewriters')
+    expect(arabic.getAttribute('href')).toBe('https://aacens.wixsite.com/futurewriters')
     await act(async()=>{await i18n.changeLanguage('en')})
   })
   it('switches all downloads, direction, menu, theme and timeline',async()=>{
