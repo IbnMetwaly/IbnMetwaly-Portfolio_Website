@@ -63,7 +63,7 @@ export default function Impact(){
       </div>
     </section>
     <Testimonials/>
-    <section className="pf-wrap pf-block pf-split">
+    <section id="preparing-future-writers" tabIndex={-1} className="pf-wrap pf-block pf-split">
       <h2 className="pf-title">{tr('Preparing Future Writers','إعداد كتّاب المستقبل')}</h2>
       <div><p>{tr('I designed and published the school’s digital portfolio for the Sharjah Award for Educational Excellence, bringing the writing project together in one place.','صمّمت ونشرت ملف المدرسة الرقمي للمشاركة في جائزة الشارقة للتفوق والتميز التربوي، وجمعت فيه أعمال مشروع إعداد كتّاب المستقبل.')}</p>
         <div className="pf-actions"><a className="pf-link" href="https://aacens.wixsite.com/futurewriters">{tr('Visit the project','زيارة المشروع')}</a>

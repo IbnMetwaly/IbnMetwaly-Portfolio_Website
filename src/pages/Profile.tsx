@@ -72,6 +72,7 @@ export default function Profile(){
           <h3>{role.title}</h3><strong>{role.school}</strong>
           <p>{role.detail}</p>
           {role.id==='aldar' && <Link className="pf-link" to="/impact">{tr('Read the Al Kharran case study','اقرأ تجربة مدرسة الخران')}</Link>}
+          {role.id==='ens' && <Link className="pf-link" to="/impact#preparing-future-writers">{tr('Explore Preparing Future Writers','استكشف مشروع إعداد كتّاب المستقبل')}</Link>}
         </li>
       })}</ol>
     </section>
