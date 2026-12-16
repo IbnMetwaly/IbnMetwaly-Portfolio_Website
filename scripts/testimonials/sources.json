@@ -1,0 +1,401 @@
+[
+ {
+  "file": "ENS_PARENTS%20%281%29.jpg",
+  "sha256": "ec415a61566519c1696982cdfc211d3f6ba9c29047f89f4a521846e5390f8ac0",
+  "masks": [
+   [
+    0,
+    21
+   ],
+   [
+    57,
+    68
+   ],
+   [
+    82,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "ENS_PARENTS%20%282%29.jpg",
+  "sha256": "eff4f3fe5d000a8321a6124b7e9a853b6b2cf2fec11d319df3a7d391339633a6",
+  "masks": [
+   [
+    0,
+    30
+   ],
+   [
+    84,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "ENS_PARENTS%20%283%29.jpg",
+  "sha256": "07c1a42f1cdeb9a612ee6a411f37ebdf349a82169772a7f47981c4ce4251fdd2",
+  "masks": [
+   [
+    0,
+    45
+   ],
+   [
+    76,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "ENS_PARENTS%20%284%29.jpg",
+  "sha256": "af591f65b5ea769bd38a716258f164626cc2e8ce323626add934dbe803d4d08f",
+  "masks": [
+   [
+    0,
+    38
+   ],
+   [
+    50,
+    64,
+    54,
+    96
+   ]
+  ]
+ },
+ {
+  "file": "ENS_PARENTS.png",
+  "sha256": "f5afbb9403375721ad49effd213ebd9c8ca5e0cf99c5561852e599a58f0d76ae",
+  "masks": [
+   [
+    0,
+    23
+   ],
+   [
+    26,
+    48,
+    51,
+    63
+   ],
+   [
+    77,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "ENS_STUDENTS%20%281%29.jpg",
+  "sha256": "a2153f63a590cee2756618ffaeb1341aa2bcc0a65ccfa65bbcdfa6bf92e682aa",
+  "masks": [
+   [
+    93,
+    100,
+    0,
+    22
+   ]
+  ]
+ },
+ {
+  "file": "ENS_STUDENTS%20%282%29.jpg",
+  "sha256": "dd772d0dfda73d4e7203ed552ef77f4992035161e882f5696be0b41331162e03",
+  "masks": [
+   [
+    0,
+    13,
+    0,
+    35
+   ]
+  ]
+ },
+ {
+  "file": "ENS_TEACHERS%20%281%29.jpg",
+  "sha256": "25ff3c50f5ad6046d2e3db619af8fa33a98bb892cee92a23cb3a5bf372373331",
+  "masks": []
+ },
+ {
+  "file": "ENS_TEACHERS%20%281%29.png",
+  "sha256": "6c34b09acb8de1887677e6c56adf4f4c3ffdfbfe7a50705e306d0e8ecb0b95bb",
+  "masks": [
+   [
+    64,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "ENS_TEACHERS%20%282%29.jpg",
+  "sha256": "858b63086200fe89cf46e1761c03016a49e7aecabfa3fc777437d46579d60e98",
+  "masks": [
+   [
+    90,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "ENS_TEACHERS%20%282%29.png",
+  "sha256": "a4bbd3b2b4a5af65ba76c0d14a48f950312c7149fbe2d43f9dff2ae11c7846b1",
+  "masks": [
+   [
+    89,
+    100
+   ],
+   [
+    57,
+    70,
+    33,
+    58
+   ]
+  ]
+ },
+ {
+  "file": "ENS_TEACHERS%20%283%29.jpg",
+  "sha256": "92b22db889efb8049f6d9758f382a55ecc42d28eccb42b297567af413b98972c",
+  "masks": []
+ },
+ {
+  "file": "ENS_TEACHERS%20%283%29.png",
+  "sha256": "1917cc52a1ceeab06f42d7f5f561918a27b8cf05eb99b999c519cde484681d65",
+  "masks": [
+   [
+    30,
+    44
+   ],
+   [
+    70,
+    92
+   ]
+  ]
+ },
+ {
+  "file": "ENS_TEACHERS%20%284%29.png",
+  "sha256": "9b1692961980406123d05717d59dd69f5b3eb5cf29bc016fc8de64610cdce551",
+  "masks": [
+   [
+    0,
+    33
+   ],
+   [
+    72,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%281%29.png",
+  "sha256": "a7850602c207a85a38238e4d135670bd0ffe965a347cd8a5bde95b6d2071a4d3",
+  "masks": [
+   [
+    0,
+    24
+   ],
+   [
+    72,
+    79,
+    0,
+    10
+   ],
+   [
+    91,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2810%29.png",
+  "sha256": "f7bcf945228a860b9cc25408759ace9933f1d0bf8f5ba2086dc23efeb0254aa7",
+  "masks": [
+   [
+    0,
+    32
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2811%29.png",
+  "sha256": "9fa8c1313f4610b37c5ce23be2f5f867598f3f38ac1162a49160f6a4b49c9ab8",
+  "masks": [
+   [
+    0,
+    52
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2812%29.png",
+  "sha256": "f1d1b2f3c0f24faa19dcd846900195ce5cc9f801b946a1a944cfa6ef02659391",
+  "masks": [
+   [
+    0,
+    49
+   ],
+   [
+    81,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2813%29.png",
+  "sha256": "65e2e3b6172e2ef25339a4489079950b317036c815f7d69038925f758f12270c",
+  "masks": [
+   [
+    0,
+    28
+   ],
+   [
+    46,
+    55,
+    28,
+    61
+   ],
+   [
+    91,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2816%29.png",
+  "sha256": "3c81d08201f19748701fad6e6f9bee97940bf97b7705c2ebe3d7e34daa64a96d",
+  "masks": [
+   [
+    0,
+    61
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2817%29.png",
+  "sha256": "1672ec508f9fa807624cbf205376fe51681e4b520fdd525f139e227d4293d2dd",
+  "masks": [
+   [
+    0,
+    45
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%2819%29.png",
+  "sha256": "75c2b283e8710edf2d8f0f2cc34e3625641aa264f8cf6972a0e318415b41df79",
+  "masks": [
+   [
+    0,
+    42
+   ],
+   [
+    51,
+    64,
+    78,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%282%29.png",
+  "sha256": "512b579957f5b13c800cb164e535e198442edce6be35b04835bd631b69f42c1d",
+  "masks": []
+ },
+ {
+  "file": "SIS_Parent%20%283%29.png",
+  "sha256": "15e46624ef834deb05dc8d5f1c4d90dcaae8b918143726b925ba6e8bd85cea5d",
+  "masks": [
+   [
+    0,
+    29
+   ],
+   [
+    40,
+    49,
+    24,
+    40
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%284%29.png",
+  "sha256": "f352eba8b0c58de059f528831b6b52e9b5e4077c7648ee9a3c480d0fa1d7249d",
+  "masks": [
+   [
+    0,
+    25
+   ],
+   [
+    32,
+    43,
+    68,
+    92
+   ],
+   [
+    91,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%285%29.png",
+  "sha256": "a3548d41ebcf80d1fa44bd7a7e85dc8dc04def219439da429156c7621e024ae6",
+  "masks": [
+   [
+    0,
+    51
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%286%29.png",
+  "sha256": "8018386f330939e896ef4ec956c5765b9b7e3e3b7c30ae93842cb22a535bb399",
+  "masks": [
+   [
+    0,
+    29
+   ],
+   [
+    34,
+    45,
+    0,
+    19
+   ],
+   [
+    62,
+    73,
+    53,
+    72
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%288%29.png",
+  "sha256": "0b6ec0c803bd6d02f13c78d8ea44f4fe5c2f7b02ed6ea966bd0621de420924a8",
+  "masks": [
+   [
+    0,
+    34
+   ],
+   [
+    60,
+    69,
+    31,
+    45
+   ],
+   [
+    90,
+    100
+   ]
+  ]
+ },
+ {
+  "file": "SIS_Parent%20%289%29.png",
+  "sha256": "da9715d00628cdd3ca8e62b528283ba49f0b73dbe05ac080e19066270778f45d",
+  "masks": [
+   [
+    0,
+    37
+   ],
+   [
+    49,
+    61,
+    20,
+    63
+   ]
+  ]
+ }
+]

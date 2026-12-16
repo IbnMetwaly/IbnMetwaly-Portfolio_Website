@@ -33,5 +33,22 @@
       "source": "/contact",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/cv/en.pdf",
+      "destination": "https://ibnmetwaly-portfolio-website-h28e8vwif-ibnmetwaly.vercel.app/en.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/cv/ar.pdf",
+      "destination": "https://ibnmetwaly-portfolio-website-h28e8vwif-ibnmetwaly.vercel.app/ar.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Khalid_Metwaly_CV.pdf",
+      "destination": "https://ibnmetwaly-portfolio-website-h28e8vwif-ibnmetwaly.vercel.app/en.pdf",
+      "permanent": false
+    }
   ]
 }

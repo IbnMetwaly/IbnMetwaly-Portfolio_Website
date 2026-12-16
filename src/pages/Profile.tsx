@@ -1,3 +1,4 @@
+import {cvDownload} from '../lib/cv'
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {Download} from 'lucide-react';
@@ -10,14 +11,39 @@ export default function Profile(){
   const ar=i18n.language.startsWith('ar');
   const tr=(en:string,arabic:string)=>ar?arabic:en;
   const name=tr('Khalid Metwaly','خالد متولي');
-  const intro=tr('I work with teachers to plan Arabic lessons, assess what students understand and choose the right support for their next step. My work spans more than 13 years in Egypt and the UAE, teaching native speakers and learners of Arabic as an additional language.',
-  'أعمل مع المعلمين على تخطيط دروس العربية، وتقييم ما فهمه الطلاب، واختيار الدعم المناسب لكل متعلّم. تمتد خبرتي لأكثر من ١٣ عامًا في مصر والإمارات، في تعليم العربية للناطقين بها وبغيرها.');
-  const roles=[
-    tr('I led curriculum planning for Ministry subjects and coached teachers through classroom observations and follow-up meetings.','قدت تخطيط مناهج المواد الوزارية، ودعمت المعلمين بالزيارات الصفية ولقاءات المتابعة.'),
-    tr('I coordinated curriculum and assessment across year groups and represented the Al Ain campus on the Toddle steering committee.','نسّقت المناهج والتقييم بين الصفوف، ومثّلت فرع العين في اللجنة التوجيهية لمنصة تودل.'),
-    tr('I taught Arabic to native and additional-language learners, using classroom assessments to plan targeted support.','درّست العربية للناطقين بها وبغيرها، واستعنت بالتقييمات الصفية لتخطيط الدعم المناسب.'),
-    tr('I used regular assessments to adapt Arabic lessons to students’ different starting points.','استعنت بالتقييم المستمر لتكييف دروس العربية مع تفاوت مستويات الطلاب.'),
-    tr('I designed Arabic courses around the situations learners wanted to handle in everyday conversation.','صمّمت دورات في العربية انطلاقًا من المواقف التي يحتاج إليها المتعلمون في محادثاتهم اليومية.')
+  const intro=tr('I work with teachers to plan Arabic lessons, assess what students understand and choose the right support for their next step. My work spans 14+ years in Egypt and the UAE, teaching native speakers and learners of Arabic as an additional language.',
+  'أعمل مع المعلمين على تخطيط دروس العربية، وتقييم ما فهمه الطلاب، واختيار الدعم المناسب لكل متعلّم. تمتد خبرتي لأكثر من ١٤ عامًا في مصر والإمارات، في تعليم العربية للناطقين بها وبغيرها.');
+  const roles = [
+    {
+      id:'icademy', period:tr('Current','حاليًا'),
+      title:tr('High School Arabic Language Learning Coach','مدرب تعلم اللغة العربية للمرحلة الثانوية'),
+      school:tr('iCademy Middle East, Dubai','آي كاديمي الشرق الأوسط، دبي'),
+      detail:tr('I coach high school students in Arabic and plan individual interventions to support their participation and progress.','أدرّب طلاب المرحلة الثانوية على مهارات اللغة العربية، وأضع خطط تدخل فردية لدعم مشاركتهم وتقدّمهم.')
+    },
+    {
+      id:'aldar', period:'2024–2025',
+      title:tr('Ministry of Education (MoE) Subjects Lead','مسؤول مواد وزارة التربية والتعليم'),
+      school:tr('Aldar Education, Ras Al Khaimah','الدار للتعليم، رأس الخيمة'),
+      detail:tr('I led the implementation of Ministry curricula and coached teachers through lesson observations and follow-up planning.','قدت تطبيق مناهج وزارة التربية والتعليم، ودعمت المعلمين من خلال الزيارات الصفية وخطط المتابعة.')
+    },
+    {
+      id:'ens', period:'2017–2024',
+      title:tr('Arabic Teacher & Curriculum Coordinator','معلم لغة عربية ومنسق مناهج'),
+      school:tr('Emirates National School, Al Ain','مدرسة الإمارات الوطنية، العين'),
+      detail:tr('I taught Arabic and later took on curriculum coordination. I aligned assessments with learning goals and helped teachers adopt Toddle.','درّست اللغة العربية، ثم تولّيت أيضًا تنسيق المناهج. وعملت على مواءمة التقييمات مع أهداف التعلم، وساعدت المعلمين على استخدام منصة تودل.')
+    },
+    {
+      id:'sis', period:'2013–2017',
+      title:tr('Arabic Teacher','معلم لغة عربية'),
+      school:tr('Salahaldin International School, Cairo','مدرسة صلاح الدين الدولية، القاهرة'),
+      detail:tr('I used regular assessments to adapt Arabic lessons to students’ different starting points.','استعنت بالتقييم المستمر لتكييف دروس العربية مع تفاوت مستويات الطلاب.')
+    },
+    {
+      id:'ict', period:'2012–2013',
+      title:tr('Arabic Language Instructor','مدرس اللغة العربية للناطقين بغيرها'),
+      school:tr('International Center for Teaching Arabic, Cairo','المركز الدولي لتعليم اللغة العربية، القاهرة'),
+      detail:tr('I designed conversational Arabic courses around learners’ everyday needs.','صمّمت دورات في المحادثة العربية انطلاقًا من احتياجات المتعلمين اليومية.')
+    }
   ];
   return <>
     <SEO title={name+' | '+tr('About & Credentials','نبذة ومؤهلات')} description={intro} type="profile"/>
@@ -28,7 +54,7 @@ export default function Profile(){
           <h1 className="pf-display">{name}</h1>
           <p className="pf-lead">{intro}</p>
           <div className="pf-actions">
-            <a className="pf-btn" href="/Khalid_Metwaly_CV.pdf" download><Download size={18}/>{tr('Download CV','تحميل السيرة الذاتية')}</a>
+            <a className="pf-btn" {...cvDownload(i18n.language)}><Download size={18}/>{tr('Download CV','تحميل السيرة الذاتية')}</a>
             <Link className="pf-link" to="/impact">{tr('Explore my work','اطّلع على أعمالي')}</Link>
           </div>
         </div>
@@ -40,13 +66,12 @@ export default function Profile(){
     </nav>
     <section className="pf-wrap pf-block pf-split" id="journey" tabIndex={-1}>
       <h2 className="pf-title">{tr('Teaching & leadership','التدريس والقيادة')}</h2>
-      <ol>{roles.map((role,i)=>{
-        const key='journey.timeline.position'+(i+1)+'.';
-        return <li key={key} className="pf-role">
-          <p className="pf-label">{t(key+'period')}</p>
-          <h3>{t(key+'title')}</h3><strong>{t(key+'organization')}</strong>
-          <p>{role}</p>
-          {i===0 && <Link className="pf-link" to="/impact">{tr('Read the Al Kharran case study','اقرأ تجربة مدرسة الخران')}</Link>}
+      <ol>{roles.map(role=>{
+        return <li key={role.id} className="pf-role">
+          <p className="pf-label"><bdi>{role.period}</bdi></p>
+          <h3>{role.title}</h3><strong>{role.school}</strong>
+          <p>{role.detail}</p>
+          {role.id==='aldar' && <Link className="pf-link" to="/impact">{tr('Read the Al Kharran case study','اقرأ تجربة مدرسة الخران')}</Link>}
         </li>
       })}</ol>
     </section>

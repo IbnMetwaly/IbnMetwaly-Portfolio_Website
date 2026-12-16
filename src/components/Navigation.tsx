@@ -1,3 +1,4 @@
+import {cvDownload} from '../lib/cv'
 import {useState, useRef, useEffect} from 'react';
 import {Link, useLocation} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
@@ -24,7 +25,7 @@ export default function Navigation(){
         <Link to="/" aria-current={!impact?'page':undefined}>{ar?'نبذة ومؤهلات':'About & Credentials'}</Link>
         <Link to="/impact" aria-current={impact?'page':undefined}>{ar?'الأثر والتقدير':'Impact & Recognition'}</Link>
         <Link to="/contact">{ar?'تواصل معي':'Contact'}</Link>
-        <a className="pf-btn" href="/Khalid_Metwaly_CV.pdf" download><Download size={17}/>{ar?'تحميل السيرة الذاتية':'Download CV'}</a>
+        <a className="pf-btn" {...cvDownload(i18n.language)}><Download size={17}/>{ar?'تحميل السيرة الذاتية':'Download CV'}</a>
       </nav>
       <button lang={ar?'en':'ar'} onClick={()=>{const lang=ar?'en':'ar';localStorage.setItem('language',lang);i18n.changeLanguage(lang)}}>{ar?'English':'العربية'}</button>
       <button aria-label={ar?'الوضع الداكن':'Dark mode'} aria-pressed={theme==='dark'} onClick={toggleTheme}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button>

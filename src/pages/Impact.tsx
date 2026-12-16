@@ -1,3 +1,4 @@
+import Testimonials from '../components/Testimonials';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -22,6 +23,23 @@ export default function Impact(){
         <h1 className="pf-display">{tr('Beyond the story count','ما وراء عدد القصص')}</h1>
         <p className="pf-lead">{question}</p>
         <div className="pf-grid">{steps.map(([heading,body])=><div key={heading}><h2>{heading}</h2><p>{body}</p></div>)}</div>
+        <section className="pf-results" aria-labelledby="outcomes">
+          <h2 className="pf-label" id="outcomes">{tr('Al Kharran team results','نتائج فريق مدرسة الخران')}</h2>
+          <dl className="pf-grid">
+            <div>
+              <dt>{tr('BravoBravo reading activity','نشاط القراءة على برافو برافو')}</dt>
+              <dd><bdi dir="ltr">14,000 → 31,000+</bdi>{tr('stories read in four months','قصة مقروءة خلال أربعة أشهر')}</dd>
+            </div>
+            <div>
+              <dt>{tr('Arabic Benchmark Test (ABT) attainment','التحصيل في اختبار اللغة العربية المعياري (ABT)')}</dt>
+              <dd><bdi dir="ltr">75% → 96.5%</bdi>{tr('A gain of 21.5 percentage points in one academic year','ارتفاع بمقدار 21.5 نقطة مئوية خلال عام دراسي واحد')}</dd>
+            </div>
+            <div>
+              <dt>{tr('ABT progress','التقدم في الاختبار المعياري (ABT)')}</dt>
+              <dd><bdi dir="ltr">83%</bdi>{tr('of students met or exceeded expected progress that academic year','من الطلاب حققوا التقدم المتوقع أو تجاوزوه في العام الدراسي نفسه')}</dd>
+            </div>
+          </dl>
+        </section>
       </div>
     </section>
     <section id="recognition" tabIndex={-1} className="pf-wrap pf-block">
@@ -44,13 +62,7 @@ export default function Impact(){
         })}
       </div>
     </section>
-    <section className="pf-wash" id="testimonials" tabIndex={-1}>
-      <div className="pf-wrap pf-block pf-split">
-        <h2 className="pf-title">{tr('Colleague feedback','شهادة الزملاء')}</h2>
-        <div><p className="pf-lead">{tr('The Grade 4 team highlighted my classroom management and punctuality. They particularly appreciated my willingness to help beyond my regular responsibilities.','أشاد فريق الصف الرابع بإدارتي للصف والتزامي بالمواعيد، وأعرب عن تقديره لاستعدادي لمساندة الزملاء في مهام إضافية.')}</p>
-          <p className="pf-label">{tr('Summary of staff feedback · Emirates National School · May 2024','ملخص ملاحظات الزملاء · مدرسة الإمارات الوطنية · مايو ٢٠٢٤')}</p></div>
-      </div>
-    </section>
+    <Testimonials/>
     <section className="pf-wrap pf-block pf-split">
       <h2 className="pf-title">{tr('Preparing Future Writers','إعداد كتّاب المستقبل')}</h2>
       <div><p>{tr('I designed and published the school’s digital portfolio for the Sharjah Award for Educational Excellence, bringing the writing project together in one place.','صمّمت ونشرت ملف المدرسة الرقمي للمشاركة في جائزة الشارقة للتفوق والتميز التربوي، وجمعت فيه أعمال مشروع إعداد كتّاب المستقبل.')}</p>

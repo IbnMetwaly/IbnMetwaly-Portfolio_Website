@@ -1,10 +1,11 @@
+import {cvDownload} from '../lib/cv'
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Mail, Phone, Linkedin, Send, Download, ExternalLink } from 'lucide-react';
 
 export default function Contact() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -229,8 +230,7 @@ export default function Contact() {
 
                 <div className="space-y-md">
                   <a
-                    href="/Khalid_Metwaly_CV.pdf"
-                    download
+                    {...cvDownload(i18n.language)}
                     className="flex items-center justify-center space-x-2 rtl:space-x-reverse w-full px-6 py-3 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-md font-semibold hover:scale-105 transition-all duration-fast"
                   >
                     <Download className="w-5 h-5" />

@@ -20,8 +20,8 @@ const targets: Record<string,string> = {
 function Portfolio(){
   const {pathname,hash,key} = useLocation();
   const path = pathname.replace(/\/+$/, '').toLowerCase();
-  const id = hash.slice(1) || targets[path] || 'content';
-  const impact = path === '/impact' || path === '/awards' || id === 'impact' || id === 'recognition';
+  const id = hash === '#story' ? 'about' : hash.slice(1) || targets[path] || 'content';
+  const impact = path === '/impact' || path === '/awards' || id === 'impact' || id === 'recognition' || id === 'testimonials';
   React.useLayoutEffect(()=>{
     const target = document.getElementById(id) || document.getElementById('content');
     target?.focus({preventScroll:true});
