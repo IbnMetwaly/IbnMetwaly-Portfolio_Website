@@ -1,18 +1,34 @@
 import React, { Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import './i18n';
+import './portfolio.css';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 
-const Home = React.lazy(() => import('./pages/Home'));
-const About = React.lazy(() => import('./pages/About'));
-const Awards = React.lazy(() => import('./pages/Awards'));
-const Certifications = React.lazy(() => import('./pages/Certifications'));
-const Skills = React.lazy(() => import('./pages/Skills'));
-const Contact = React.lazy(() => import('./pages/Contact'));
+const Profile = React.lazy(() => import('./pages/Profile'));
+const Impact = React.lazy(() => import('./pages/Impact'));
+
+const targets: Record<string,string> = {
+  '/about':'about', '/philosophy':'philosophy', '/journey':'journey',
+  '/skills':'skills', '/contact':'contact', '/certifications':'certifications',
+  '/awards':'recognition'
+};
+
+function Portfolio(){
+  const {pathname,hash,key} = useLocation();
+  const path = pathname.replace(/\/+$/, '').toLowerCase();
+  const id = hash.slice(1) || targets[path] || 'content';
+  const impact = path === '/impact' || path === '/awards' || id === 'impact' || id === 'recognition';
+  React.useLayoutEffect(()=>{
+    const target = document.getElementById(id) || document.getElementById('content');
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'start'});
+  },[key,id]);
+  return impact ? <Impact/> : <Profile/>;
+}
 
 function PageFallback() {
   return (
@@ -35,19 +51,9 @@ function AppContent() {
     <Router>
       <div className="min-h-screen bg-neutral-50 dark:bg-background-dark-page text-neutral-900 dark:text-neutral-100 transition-colors duration-normal">
         <Navigation />
-        <main>
+        <main id="content" tabIndex={-1}>
           <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/philosophy" element={<Navigate to="/about#philosophy" replace />} />
-              <Route path="/journey" element={<Navigate to="/about#journey" replace />} />
-              <Route path="/impact" element={<Navigate to="/about#impact" replace />} />
-              <Route path="/awards" element={<Awards />} />
-              <Route path="/certifications" element={<Certifications />} />
-              <Route path="/skills" element={<Skills />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
+            <Routes><Route path="*" element={<Portfolio />} /></Routes>
           </Suspense>
         </main>
         <Footer />

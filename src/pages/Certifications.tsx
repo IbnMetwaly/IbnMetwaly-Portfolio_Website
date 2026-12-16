@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileImage, Search } from 'lucide-react';
 import LazyCertificateModal from '../components/LazyCertificateModal';
-import SEO from '../components/SEO';
 import { getVercelBlobUrl } from '../lib/blob';
 import inventory from '../data/certificate-assets.json';
 import './Certifications.css';
@@ -98,15 +97,13 @@ export default function Certifications() {
 
   return (
     <>
-      <SEO title="Certifications & Licenses | Qualified Arabic Educator"
-        description="Explore Khalid Metwaly's teaching licenses, certifications, badges, and professional development."
-        type="profile" />
+      
       <div className="cg" dir={arabic ? 'rtl' : 'ltr'}>
         <div className="cg-wrap">
           <header className="cg-hero">
             <div>
               <p className="cg-eyebrow">{arabic ? 'الملف المهني' : 'Professional portfolio'}</p>
-              <h1>{arabic ? 'الشهادات' : 'Certifications'}</h1>
+              <h2>{arabic ? 'الشهادات' : 'Certifications'}</h2>
               <p className="cg-intro">{arabic ? 'الرخص والمؤهلات والشارات' : 'Licences, qualifications and badges'}</p>
             </div>
             <section className="cg-badges" aria-labelledby="cg-badge-heading">

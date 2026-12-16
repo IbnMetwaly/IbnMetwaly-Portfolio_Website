@@ -12,7 +12,7 @@
   --cg-on-primary: theme('colors.white');
   --cg-accent: theme('colors.accent.800');
   --cg-amber: theme('colors.accent.500');
-  padding: 6.25rem 0 4rem;
+  padding: 2rem 0 4rem;
   background: var(--cg-page);
   color: var(--cg-text);
 }
@@ -39,9 +39,9 @@
   border: 1px solid var(--cg-line); color: var(--cg-text);
 }
 .cg :is(h1,h2,h3,p) { margin: 0; }
-.cg-hero h1, .cg h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.035em; }
+.cg .cg-hero > div > h2, .cg h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.035em; }
 .cg[dir="rtl"] :is(h1,h2) { font-family: inherit; letter-spacing: normal; font-weight: 700; }
-.cg-hero h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.12; color: var(--cg-text); }
+.cg .cg-hero > div > h2 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.12; color: var(--cg-text); }
 .cg .cg-eyebrow { display: flex; align-items: center; gap: .65rem; margin-bottom: .45rem; color: var(--cg-primary); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
 .cg-eyebrow::before { content: ""; width: 1.2rem; height: 2px; background: var(--cg-amber); }
 .cg .cg-intro { margin-top: .65rem; font-size: clamp(.9rem, 2vw, 1.125rem); color: var(--cg-muted); }

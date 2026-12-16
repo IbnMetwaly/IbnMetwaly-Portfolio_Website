@@ -31,9 +31,10 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { path: '/about', label: t('nav.about') },
-                { path: '/philosophy', label: t('nav.philosophy') },
+                { path: '/philosophy', label: isArabic ? 'فلسفتي في التعليم' : 'Teaching philosophy' },
                 { path: '/journey', label: t('nav.journey') },
-                { path: '/impact', label: t('nav.impact') },
+                { path: '/impact', label: isArabic ? 'الأثر والتقدير' : 'Impact & Recognition' },
+                { path: '/certifications', label: t('nav.certifications') },
                 { path: '/contact', label: t('nav.contact') }
               ].map((link) => (
                 <li key={link.path}>
@@ -84,7 +85,7 @@ export default function Footer() {
 
         <div className="pt-xl border-t border-neutral-200 dark:border-neutral-700">
           <p className="text-center text-small text-neutral-600 dark:text-neutral-400">
-            {t('footer.copyright')}
+            {t('footer.copyright').replace('2025', String(new Date().getFullYear()))}
           </p>
         </div>
       </div>
