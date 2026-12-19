@@ -28,6 +28,25 @@ describe('Two-page preview',()=>{
       await waitFor(()=>expect(document.activeElement?.id).toBe(id),{timeout:4000})
     })
   }
+  it('expands career cards and returns focus after reading details',async()=>{
+    openPage('/journey')
+    await screen.findByText('High School Arabic Language Learning Coach')
+    const cards=document.querySelectorAll<HTMLDetailsElement>('.pf-role details')
+    expect(cards).toHaveLength(5)
+    for(const card of Array.from(cards)){
+      const summary=card.querySelector('summary')!
+      fireEvent.click(summary)
+      expect(card.open).toBe(true)
+      const button=card.querySelector('button')!
+      fireEvent.click(button)
+      const dialog=card.querySelector('dialog')!
+      expect(dialog.open).toBe(true)
+      fireEvent.click(dialog.querySelector('button')!)
+      await waitFor(()=>expect(document.activeElement===button).toBe(true))
+      fireEvent.click(summary)
+      expect(card.open).toBe(false)
+    }
+  })
   it('links the ENS role to the project in both languages',async()=>{
     openPage('/journey')
     const link=await screen.findByText('Explore Preparing Future Writers')
