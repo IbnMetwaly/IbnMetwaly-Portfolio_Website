@@ -74,5 +74,40 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/cv/en.pdf",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?ibnmetwaly\\.com"
+        }
+      ],
+      "destination": "https://ibnmetwaly-portfolio-website-l9niq10n4-ibnmetwaly.vercel.app/cv/en.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/cv/ar.pdf",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?ibnmetwaly\\.com"
+        }
+      ],
+      "destination": "https://ibnmetwaly-portfolio-website-l9niq10n4-ibnmetwaly.vercel.app/cv/ar.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Khalid_Metwaly_CV.pdf",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?ibnmetwaly\\.com"
+        }
+      ],
+      "destination": "https://ibnmetwaly-portfolio-website-l9niq10n4-ibnmetwaly.vercel.app/cv/en.pdf",
+      "permanent": false
+    }
   ]
 }
