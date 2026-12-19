@@ -9,6 +9,7 @@ import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 
 const Profile = React.lazy(() => import('./pages/Profile'));
+const ArabicLab = React.lazy(() => import('./pages/ArabicLab'));
 const Impact = React.lazy(() => import('./pages/Impact'));
 
 const targets: Record<string,string> = {
@@ -27,6 +28,7 @@ function Portfolio(){
     target?.focus({preventScroll:true});
     target?.scrollIntoView({block:'start'});
   },[key,id]);
+  if(path==='/arabic-lab')return <ArabicLab/>;
   return impact ? <Impact/> : <Profile/>;
 }
 

@@ -89,3 +89,30 @@ describe('Two-page preview',()=>{
     expect(screen.getByText(/could not be loaded/)).toBeTruthy()
   })
 })
+
+for(const lang of ['en','ar']){
+  it('plays Rawabet in '+lang+' with a retry and replay',async()=>{
+    await i18n.changeLanguage(lang)
+    openPage('/arabic-lab')
+    const ar=lang==='ar'
+    const check=await screen.findByText(ar?'تحقّق':'Check group')
+    const tiles=()=>Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-grid button'))
+    expect(tiles()).toHaveLength(16)
+    tiles().slice(0,4).forEach(b=>fireEvent.click(b))
+    fireEvent.click(check)
+    expect(document.querySelectorAll('.lab-answer')).toHaveLength(0)
+    fireEvent.click(screen.getByText(ar?'إلغاء التحديد':'Clear'))
+    fireEvent.click(screen.getByText(ar?'تلميح':'Hint'))
+    expect(document.querySelector('.lab-status')?.textContent).toContain(ar?'استعارة':'borrow')
+    fireEvent.click(screen.getByText(ar?'خلط':'Shuffle'))
+    for(const words of ['كِتاب قارِئ رَفّ مَكْتَبة','مِيزان دُكّان بائِع سُوق','نَخْلة نَواة سَعَف رُطَب','تَذْكِرة حافِلة سائِق مَحَطّة']){
+      words.split(' ').forEach(w=>fireEvent.click(screen.getByText(w)))
+      fireEvent.click(check)
+    }
+    expect(document.querySelectorAll('.lab-answer')).toHaveLength(4)
+    expect(tiles()).toHaveLength(0)
+    fireEvent.click(screen.getByText(ar?'العب مجددًا':'Play again'))
+    expect(tiles()).toHaveLength(16)
+    await act(async()=>{await i18n.changeLanguage('en')})
+  })
+}

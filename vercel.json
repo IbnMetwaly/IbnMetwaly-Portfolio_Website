@@ -32,6 +32,10 @@
     {
       "source": "/contact",
       "destination": "/index.html"
+    },
+    {
+      "source": "/arabic-lab",
+      "destination": "/index.html"
     }
   ],
   "headers": [

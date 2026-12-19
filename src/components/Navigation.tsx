@@ -10,6 +10,7 @@ export default function Navigation(){
   const ar=i18n.language.startsWith('ar');
   const {theme,toggleTheme}=useTheme();
   const {pathname,hash,key}=useLocation();
+  const lab=pathname.replace(/\/$/,'')==='/arabic-lab';
   const impact=['/awards','/impact'].includes(pathname.replace(/\/$/,'')) || ['#impact','#recognition'].includes(hash);
   const [open,setOpen]=useState(false);
   const button=useRef<HTMLButtonElement>(null);
@@ -22,8 +23,9 @@ export default function Navigation(){
       <button className="pf-menu" ref={button} aria-controls="site-links" aria-expanded={open}
         aria-label={ar?'القائمة':'Menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
       <nav id="site-links" data-open={open} aria-label={ar?'التنقل الرئيسي':'Main'}>
-        <Link to="/" aria-current={!impact?'page':undefined}>{ar?'نبذة ومؤهلات':'About & Credentials'}</Link>
+        <Link to="/" aria-current={!impact&&!lab?'page':undefined}>{ar?'نبذة ومؤهلات':'About & Credentials'}</Link>
         <Link to="/impact" aria-current={impact?'page':undefined}>{ar?'الأثر والتقدير':'Impact & Recognition'}</Link>
+        <Link to="/arabic-lab" aria-current={lab?'page':undefined}>{ar?'مختبر العربية':'Arabic Lab'}</Link>
         <Link to="/contact">{ar?'تواصل معي':'Contact'}</Link>
         <a className="pf-btn" {...cvDownload(i18n.language)}><Download size={17}/>{ar?'تحميل السيرة الذاتية':'Download CV'}</a>
       </nav>

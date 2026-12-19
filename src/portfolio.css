@@ -45,7 +45,7 @@ html{scroll-padding-top:5rem}
 .pf-award:hover{border-color:var(--ink)}
 .pf-contact,footer{overflow-wrap:anywhere}
 [dir=rtl] :is(.pf-display,.pf-title,.pf-wrap .pf-label){font-family:inherit;letter-spacing:normal;font-weight:700;line-height:1.5}
-@media(max-width:1000px){
+@media(max-width:1160px){
   .pf-bar .pf-menu{display:inline-flex;order:3}
   .pf-bar nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:1rem 1.5rem 1.5rem;box-shadow:0 10px 20px #0002;max-height:calc(100dvh - 5rem);overflow:auto}
   .pf-bar nav[data-open=true]{display:grid;gap:.5rem}
