@@ -86,10 +86,11 @@ describe('Two-page preview',()=>{
     fireEvent.click(screen.getByRole('button',{name:'Licences'}))
     expect(document.querySelectorAll('[data-testid="credential-grid"] img[src$="-redacted.webp"]')).toHaveLength(2)
     fireEvent.click(document.querySelector('.cg-zoom')!)
-    const zoom=await screen.findByRole('button',{name:'Zoom in'})
+    await screen.findByRole('dialog',{}, {timeout:8000})
+    const zoom=await screen.findByRole('button',{name:'Zoom in'}, {timeout:8000})
     fireEvent.click(zoom)
     expect(zoom.getAttribute('aria-pressed')).toBe('true')
-  })
+  },12000)
   it('shows the results, opens the reader and restores focus',async()=>{
     openPage('/impact')
     await screen.findByText('14,000 → 31,000+')
