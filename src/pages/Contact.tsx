@@ -56,7 +56,7 @@ export default function Contact() {
       
       <div className="pf-contact">
       {/* Page Header */}
-      <section className="bg-gradient-to-br from-primary-50 to-neutral-50 dark:from-background-dark-surface dark:to-background-dark-page py-2xl">
+      <section className="pf-contact-hero py-2xl">
         <div className="max-w-container mx-auto px-lg text-center">
           <motion.h2
             initial="hidden"
@@ -79,7 +79,7 @@ export default function Contact() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-2xl bg-white dark:bg-background-dark-surface">
+      <section className="pf-contact-content py-2xl">
         <div className="max-w-container mx-auto px-lg">
           <div className="grid lg:grid-cols-3 gap-xl">
             {/* Contact Form */}
@@ -104,7 +104,7 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     placeholder={t('contact.form.namePlaceholder')}
-                    className="w-full px-4 py-3 rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-background-dark-elevated text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-50 dark:focus:ring-primary-900 transition-all outline-none"
+                    className="pf-field w-full px-4 py-3 rounded-md"
                   />
                 </div>
 
@@ -120,7 +120,7 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     placeholder={t('contact.form.emailPlaceholder')}
-                    className="w-full px-4 py-3 rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-background-dark-elevated text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-50 dark:focus:ring-primary-900 transition-all outline-none"
+                    className="pf-field w-full px-4 py-3 rounded-md"
                   />
                 </div>
 
@@ -136,7 +136,7 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     placeholder={t('contact.form.subjectPlaceholder')}
-                    className="w-full px-4 py-3 rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-background-dark-elevated text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-50 dark:focus:ring-primary-900 transition-all outline-none"
+                    className="pf-field w-full px-4 py-3 rounded-md"
                   />
                 </div>
 
@@ -152,17 +152,13 @@ export default function Contact() {
                     required
                     rows={6}
                     placeholder={t('contact.form.messagePlaceholder')}
-                    className="w-full px-4 py-3 rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-background-dark-elevated text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-50 dark:focus:ring-primary-900 transition-all outline-none resize-y"
+                    className="pf-field w-full px-4 py-3 rounded-md resize-y"
                   />
                 </div>
 
                 {submitStatus && (
                   <div
-                    className={`p-lg rounded-md ${submitStatus === 'success'
-                        ? 'bg-semantic-success/10 text-semantic-success'
-                        : 'bg-semantic-error/10 text-semantic-error'
-                      }`}
-                  >
+                    className="pf-form-status p-lg rounded-md" data-state={submitStatus}>
                     {submitStatus === 'success'
                       ? t('contact.form.success')
                       : t('contact.form.error')}
@@ -172,7 +168,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full px-8 py-4 bg-primary-600 dark:bg-primary-400 text-white dark:text-neutral-900 rounded-md font-semibold hover:scale-105 hover:-translate-y-1 hover:shadow-lg-light dark:hover:shadow-md-dark transition-all duration-fast disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center space-x-2 rtl:space-x-reverse"
+                  className="pf-btn pf-contact-submit disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="w-5 h-5" />
                   <span>
@@ -191,7 +187,7 @@ export default function Contact() {
               transition={{ delay: 0.2 }}
               className="lg:col-span-1"
             >
-              <div className="bg-neutral-50 dark:bg-background-dark-elevated p-xl rounded-lg">
+              <div className="pf-contact-info p-xl rounded-lg">
                 <h2 className="text-h2 font-bold text-neutral-900 dark:text-neutral-100 mb-xl">{t('contact.info.title')}</h2>
 
                 <div className="space-y-lg mb-xl">
@@ -231,7 +227,7 @@ export default function Contact() {
                 <div className="space-y-md">
                   <a
                     {...cvDownload(i18n.language)}
-                    className="flex items-center justify-center space-x-2 rtl:space-x-reverse w-full px-6 py-3 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-md font-semibold hover:scale-105 transition-all duration-fast"
+                    className="pf-btn w-full"
                   >
                     <Download className="w-5 h-5" />
                     <span>{t('contact.links.downloadCV')}</span>
@@ -241,7 +237,7 @@ export default function Contact() {
                     href="https://aacens.wixsite.com/futurewriters"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center space-x-2 rtl:space-x-reverse w-full px-6 py-3 border-2 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 rounded-md font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-fast"
+                    className="pf-secondary w-full"
                   >
                     <ExternalLink className="w-5 h-5" />
                     <span>{t('contact.links.futureWriters')}<span className="sr-only"> (opens in a new tab)</span></span>
