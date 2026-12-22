@@ -1,5 +1,7 @@
+import { site } from './site-content';
+
 export function cvDownload(language:string) {
   return language.startsWith('ar')
-    ? { href:'/cv/ar.pdf', download:'خالد متولي_2026.pdf' }
-    : { href:'/cv/en.pdf', download:'Khalid Metwaly_2026.pdf' }
+    ? { href:site.contact.cvAr, download:site.contact.cvNameAr }
+    : { href:site.contact.cvEn, download:site.contact.cvNameEn };
 }

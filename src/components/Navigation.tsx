@@ -1,3 +1,4 @@
+import { site, localize } from '../lib/site-content';
 import {cvDownload} from '../lib/cv'
 import {useState, useRef, useEffect} from 'react';
 import {Link, useLocation} from 'react-router-dom';
@@ -18,13 +19,13 @@ export default function Navigation(){
     onKeyDown={e=>{if(open && e.key==='Escape'){setOpen(false);button.current?.focus()}}}>
     <a className="pf-skip" href="#content">{ar?'انتقل إلى المحتوى':'Skip to content'}</a>
     <div className="pf-wrap pf-bar">
-      <Link to="/" className="pf-logo"><img src={'/images/logo_'+theme+'.webp'} alt={ar?'خالد متولي':'Khalid Metwaly'}/></Link>
+      <Link to="/" className="pf-logo"><img src={theme==='dark'?site.identity.logoDark:site.identity.logoLight} alt={localize(site.copy['profile.001'],ar)}/></Link>
       <button className="pf-menu" ref={button} aria-controls="site-links" aria-expanded={open}
         aria-label={ar?'القائمة':'Menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
       <nav id="site-links" data-open={open} aria-label={ar?'التنقل الرئيسي':'Main'}>
-        <Link to="/" aria-current={!impact?'page':undefined}>{ar?'نبذة ومؤهلات':'About & Credentials'}</Link>
-        <Link to="/impact" aria-current={impact?'page':undefined}>{ar?'الأثر والتقدير':'Impact & Recognition'}</Link>
-        <Link to="/contact">{ar?'تواصل معي':'Contact'}</Link>
+        <Link to="/" aria-current={!impact?'page':undefined}>{localize(site.navigation.about,ar)}</Link>
+        <Link to="/impact" aria-current={impact?'page':undefined}>{localize(site.navigation.impact,ar)}</Link>
+        {site.sections.some(s=>s.type==="contact" && s.enabled) && <Link to="/contact">{localize(site.navigation.contact,ar)}</Link>}
         <a className="pf-btn" {...cvDownload(i18n.language)}><Download size={17}/>{ar?'تحميل السيرة الذاتية':'Download CV'}</a>
       </nav>
       <button lang={ar?'en':'ar'} onClick={()=>{const lang=ar?'en':'ar';localStorage.setItem('language',lang);i18n.changeLanguage(lang)}}>{ar?'English':'العربية'}</button>

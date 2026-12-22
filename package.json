@@ -11,7 +11,9 @@
     "preview": "pnpm install --prefer-offline && vite preview",
     "install-deps": "pnpm install --prefer-offline",
     "clean": "node -e \"require('fs').rmSync('node_modules', { recursive: true, force: true }); require('fs').rmSync('.pnpm-store', { recursive: true, force: true }); require('fs').rmSync('pnpm-lock.yaml', { recursive: true, force: true })\" && pnpm store prune",
-    "test": "vitest"
+    "test": "vitest",
+    "dashboard": "vite --config vite.dashboard.config.ts --open /dashboard.html",
+    "dashboard:check": "tsc -p tsconfig.dashboard.json"
   },
   "dependencies": {
     "@playwright/test": "^1.57.0",

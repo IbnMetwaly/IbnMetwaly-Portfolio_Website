@@ -1,3 +1,4 @@
+import { site, localize } from '../lib/site-content';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -14,12 +15,12 @@ export default function Footer() {
           {/* About */}
           <div>
             <img
-              src="/images/logo_dark.webp"
-              alt="Khalid Metwaly"
+              src={site.identity.logoDark}
+              alt={localize(site.copy["profile.001"],isArabic)}
               className="h-10 w-auto mb-md"
             />
             <p className="pf-tagline">
-              {isArabic ? "لغةٌ تُبنى… لا تُدرَّس فقط." : "Language grows beyond the lesson."}
+              {localize(site.navigation.tagline,isArabic)}
             </p>
           </div>
 
@@ -27,23 +28,7 @@ export default function Footer() {
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 mb-md">{t('footer.quickLinks', 'Quick Links')}</h3>
             <ul className="space-y-2">
-              {[
-                { path: '/about', label: t('nav.about') },
-                { path: '/philosophy', label: isArabic ? 'فلسفتي في التعليم' : 'Teaching philosophy' },
-                { path: '/journey', label: t('nav.journey') },
-                { path: '/impact', label: isArabic ? 'الأثر والتقدير' : 'Impact & Recognition' },
-                { path: '/certifications', label: t('nav.certifications') },
-                { path: '/contact', label: t('nav.contact') }
-              ].map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-small text-neutral-700 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-fast"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {[...site.sections.filter(s=>s.enabled).map(s=>({path:s.type==="hero"?"/about":s.type==="custom"?"/#"+s.id:"/"+s.id,label:localize(s.label,isArabic)})), ...(site.impactSections.some(s=>s.enabled)?[{path:"/impact",label:localize(site.navigation.impact,isArabic)}]:[])].map(link=>(<li key={link.path}><Link to={link.path} className="text-small text-neutral-700 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-fast">{link.label}</Link></li>))}
             </ul>
           </div>
 
@@ -54,25 +39,25 @@ export default function Footer() {
               <li className="flex items-center space-x-3 rtl:space-x-reverse text-small">
                 <Mail className="w-4 h-4 text-primary-600 dark:text-primary-400" />
                 <a
-                  href="mailto:k.metwaly@hotmail.com"
+                  href={"mailto:"+site.contact.email}
                   className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 >
-                  k.metwaly@hotmail.com
+                  {site.contact.email}
                 </a>
               </li>
               <li className="flex items-center space-x-3 rtl:space-x-reverse text-small">
                 <Phone className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-                <span>+971 54 500 9890</span>
+                <span>{site.contact.phoneDisplay}</span>
               </li>
               <li className="flex items-center space-x-3 rtl:space-x-reverse text-small">
                 <Linkedin className="w-4 h-4 text-primary-600 dark:text-primary-400" />
                 <a
-                  href="https://linkedin.com/in/ibnmetwaly"
+                  href={site.contact.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors inline-flex items-center space-x-2"
                 >
-                  <span>linkedin.com/in/ibnmetwaly</span>
+                  <span>{site.contact.linkedin}</span>
                   <ExternalLink className="w-4 h-4" />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>

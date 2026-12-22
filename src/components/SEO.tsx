@@ -1,8 +1,8 @@
+import { site } from '../lib/site-content';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SITE_NAME = 'Khalid Metwaly Portfolio';
-const DEFAULT_IMAGE = '/images/khalid-profile.png';
+const SITE_NAME = site.copy['profile.001'].en + ' Portfolio';
 
 type SEOProps = {
   title: string;
@@ -40,7 +40,7 @@ function upsertCanonical(href: string) {
   element.setAttribute('href', href);
 }
 
-export default function SEO({ title, description, image = DEFAULT_IMAGE, type = 'website' }: SEOProps) {
+export default function SEO({ title, description, image = site.identity.portrait, type = 'website' }: SEOProps) {
   const location = useLocation();
 
   useEffect(() => {

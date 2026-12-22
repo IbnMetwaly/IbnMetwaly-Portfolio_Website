@@ -3,6 +3,8 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 
 const assets=JSON.parse(await readFile(new URL('sources.json',import.meta.url),'utf8'))
+const site=JSON.parse(await readFile(new URL('../../src/data/site-content.json',import.meta.url),'utf8'))
+const used=new Set(site.testimonials.filter(m=>m.enabled).map(m=>m.image))
 const dir='dist/testimonials'
 await mkdir(dir,{recursive:true})
 // Publish verified originals in production and on the original review branch.
@@ -31,6 +33,6 @@ async function prepare({file,sha256,masks},index){
   await source.composite(layers).webp({quality:92}).toFile(dir+'/'+(index+1)+'.webp')
 }
 for(let i=0;i<assets.length;i+=5){
-  await Promise.all(assets.slice(i,i+5).map((item,j)=>item && prepare(item,i+j)))
+  await Promise.all(assets.slice(i,i+5).map((item,j)=>item && used.has('/testimonials/'+(i+j+1)+'.webp') && prepare(item,i+j)))
 }
-console.log(originalImages?'Verified original testimonial pixels:':'Verified and prepared testimonials:',assets.filter(Boolean).length)
+console.log(originalImages?'Verified original testimonial pixels:':'Verified and prepared testimonials:',assets.filter((item,i)=>item && used.has('/testimonials/'+(i+1)+'.webp')).length)

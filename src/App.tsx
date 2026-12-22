@@ -2,6 +2,7 @@ import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Analytics } from '@vercel/analytics/react';
+import { applyDesign } from './lib/apply-design';
 import { ThemeProvider } from './context/ThemeContext';
 import './i18n';
 import './portfolio.css';
@@ -40,6 +41,8 @@ function PageFallback() {
 
 function AppContent() {
   const { i18n } = useTranslation();
+
+  React.useLayoutEffect(() => applyDesign(i18n.language.startsWith('ar')), [i18n.language]);
 
   useEffect(() => {
     // Set document direction based on language
