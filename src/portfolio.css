@@ -114,3 +114,47 @@ body{font-family:var(--font-reading);line-height:1.55;background:var(--paper);co
 .pf-footer .pf-tagline{font-size:1.2rem}
 .pf-footer :is(.border-t){border-color:#42516c}
 .pf-footer :focus-visible{outline-color:var(--copper)}
+
+/* Expandable career timeline */
+.career{background:linear-gradient(120deg,var(--wash),var(--paper))}
+.career h2{text-align:center;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.35;color:var(--ink)}
+.career h2 span{color:var(--gold)}
+.career h2+p{text-align:center;margin:1rem auto clamp(2rem,5vw,4rem);font-size:1.1rem;max-width:48ch;text-wrap:balance}
+.career ol{max-width:48rem;margin:auto;position:relative;display:grid;gap:clamp(1.6rem,4vw,3rem);padding-block:1rem;--rail:10px}
+.career ol::before{content:"";position:absolute;inset-inline-start:var(--rail);inset-block:0;width:2px;background:var(--line)}
+.career .pf-role{position:relative;min-width:0;border:0;padding:0;padding-inline-start:clamp(2rem,7vw,4rem)}
+.career .pf-role::before{inset-inline-start:var(--rail);top:2rem;margin-inline-start:-8px;width:18px;height:18px;background:var(--deep-teal);border:3px solid var(--paper);border-radius:50%}
+.career details,.career dialog{--pad:clamp(1rem,4vw,1.9rem);background:var(--paper);border:1px solid var(--line);border-radius:1.25rem;box-shadow:0 6px 20px #1a274410;color:var(--ink)}
+.career details[open],.career details:hover{border-color:var(--gold)}
+.career summary{cursor:pointer;list-style:none;padding:var(--pad);border-radius:inherit}
+.career summary::-webkit-details-marker{display:none}
+.career summary h3,.career-meta,.career-meta span,.career strong,.career-tags,.career button{display:flex;align-items:center;gap:.45rem}
+.career summary h3{align-items:start;justify-content:space-between;font-size:clamp(1.08rem,3vw,1.4rem)}
+.career svg{flex:none;color:var(--gold)}
+.career summary h3 svg{margin-top:.2rem}
+.career details[open] summary h3 svg{transform:rotate(180deg)}
+.career-meta,.career-tags{flex-wrap:wrap}
+.career-meta{color:var(--muted);margin:.65rem 0;column-gap:1rem;font-size:.92rem}
+.career-meta svg{color:inherit}
+.career strong{width:fit-content;border-radius:1rem;background:var(--wash);color:var(--gold);font-size:.85rem;padding:.24rem .75rem}
+.career summary p{margin:1rem 0}
+.career-tags span{font-size:.81rem;padding:.2rem .55rem;border-radius:.45rem;background:var(--wash);color:var(--muted)}
+.career-more{margin-inline:var(--pad);border-top:1px solid var(--line);padding-bottom:var(--pad)}
+.career h4{margin:1.2rem 0 .55rem;font-weight:700}
+.career ul{list-style:disc;padding-inline-start:1.25rem;color:var(--muted);line-height:1.65}
+.career ul li+li{margin-top:.4rem}
+.career ul li::marker{color:var(--gold)}
+.career .pf-link{display:inline-block;margin-top:1rem;line-height:1.75}
+.career button{justify-content:center;min-height:46px;background:var(--deep-teal);color:var(--script-white);border-radius:.7rem;font-weight:600}
+.career button svg{color:inherit}
+.career-more>button{width:100%;margin-top:1.4rem}
+[dir=rtl] .career-more>button svg{transform:scaleX(-1)}
+.career dialog{margin:auto;padding:var(--pad);width:min(93vw,36rem);max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+.career dialog button{float:inline-end;width:46px;margin-inline-start:.75rem}
+.career dialog::backdrop{background:#1a2744bd;backdrop-filter:blur(5px)}
+body:has(.career dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .career details,.career summary h3 svg{transition:box-shadow .25s,border-color .25s,transform .25s}
+ .career details[open] .career-more,.career dialog[open]{animation:career-in .22s ease-out}
+ @keyframes career-in{from{opacity:0;transform:translateY(6px)}}
+}
