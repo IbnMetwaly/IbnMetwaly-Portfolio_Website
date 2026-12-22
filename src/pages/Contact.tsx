@@ -15,6 +15,16 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
 
+  const arabic = i18n.language.startsWith('ar');
+  const draftBody = [
+    (arabic ? 'الاسم' : 'Name') + ': ' + formData.name,
+    (arabic ? 'البريد الإلكتروني' : 'Email') + ': ' + formData.email,
+    '',
+    formData.message
+  ].join('\n');
+  const emailDraft = 'mailto:k.metwaly@hotmail.com?subject=' +
+    encodeURIComponent(formData.subject) + '&body=' + encodeURIComponent(draftBody);
+
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 }
@@ -25,10 +35,12 @@ export default function Contact() {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      // Form submission logic using standard fetch to avoid missing supabase module dependency
       const response = await fetch('https://yvuaka9diyhj4flq.supabase.co/functions/v1/contact-form', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
@@ -36,10 +48,10 @@ export default function Contact() {
 
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (error) {
-      console.error('Contact form error:', error);
+    } catch {
       setSubmitStatus('error');
     } finally {
+      window.clearTimeout(timeout);
       setIsSubmitting(false);
     }
   };
@@ -158,10 +170,15 @@ export default function Contact() {
 
                 {submitStatus && (
                   <div
-                    className="pf-form-status p-lg rounded-md" data-state={submitStatus}>
-                    {submitStatus === 'success'
-                      ? t('contact.form.success')
-                      : t('contact.form.error')}
+                    className="pf-form-status p-lg rounded-md" data-state={submitStatus}
+                    role={submitStatus === 'error' ? 'alert' : 'status'}>
+                    {submitStatus === 'success' ? t('contact.form.success') : <>
+                      <p>{arabic ? 'تعذّر الإرسال المباشر. يمكنك فتح مسودة بريد إلكتروني تتضمن رسالتك.' :
+                        'Direct sending failed. Open an email draft with your message to send it from your email app.'}</p>
+                      <a className="pf-link inline-block mt-3" href={emailDraft}>
+                        {arabic ? 'فتح مسودة بريد إلكتروني' : 'Open email draft'}
+                      </a>
+                    </>}
                   </div>
                 )}
 
