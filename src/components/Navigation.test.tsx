@@ -1,97 +1,59 @@
-import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import Navigation from './Navigation';
 import { ThemeProvider } from '../context/ThemeContext';
 
-// Mock i18n
+const { changeLanguage } = vi.hoisted(() => ({ changeLanguage: vi.fn() }));
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key) => key,
-    i18n: {
-      changeLanguage: () => new Promise(() => {}),
-      language: 'en',
-    },
-  }),
+  useTranslation: () => ({ i18n: { language: 'en', changeLanguage } }),
 }));
+
+function renderNavigation() {
+  return render(
+    <BrowserRouter>
+      <ThemeProvider><Navigation /></ThemeProvider>
+    </BrowserRouter>
+  );
+}
 
 describe('Navigation component', () => {
   beforeEach(() => {
-    Object.defineProperty(window, 'matchMedia', {
-      writable: true,
-      value: vi.fn().mockImplementation(query => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(), // deprecated
-        removeListener: vi.fn(), // deprecated
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
-    });
+    localStorage.clear();
+    changeLanguage.mockClear();
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false });
   });
 
-  it('renders the Download CV button as a download link', () => {
-    render(
-      <BrowserRouter>
-        <ThemeProvider>
-          <Navigation />
-        </ThemeProvider>
-      </BrowserRouter>
-    );
-
-    const downloadLinkElement = screen.getByText('nav.downloadCV');
-    const downloadLink = downloadLinkElement.closest('a');
-    expect(downloadLink).not.toBeNull();
-    expect(downloadLink?.tagName).toBe('A');
-    expect(downloadLink).toHaveAttribute('href', '/Khalid_Metwaly_CV.pdf');
-    expect(downloadLink).toHaveAttribute('download', 'Khalid_Metwaly_CV.pdf');
+  it('links to the English CV download', () => {
+    renderNavigation();
+    const link = screen.getByRole('link', { name: 'Download CV' });
+    expect(link).toHaveAttribute('href', '/cv/en.pdf');
+    expect(link).toHaveAttribute('download', 'Khalid Metwaly_2026.pdf');
   });
 
-  it('should close the mobile menu when resizing to desktop view', async () => {
-    // Set initial viewport to mobile
-    window.innerWidth = 768;
-
-    render(
-      <BrowserRouter>
-        <ThemeProvider>
-          <Navigation />
-        </ThemeProvider>
-      </BrowserRouter>
-    );
-
-    // Open the mobile menu
-    const menuButton = screen.getByLabelText('Open menu');
-    fireEvent.click(menuButton);
-
-    // Check if the mobile menu is open
-    const mobileMenu = screen.getByTestId('mobile-menu');
-    expect(within(mobileMenu).getAllByText('nav.home').length).toBeGreaterThan(0);
-
-    // Resize to desktop view
-    window.innerWidth = 1024;
-    fireEvent(window, new Event('resize'));
-
-    // Wait for the animation to complete
-    await waitFor(() => {
-      expect(screen.queryByTestId('mobile-menu')).not.toBeInTheDocument();
-    });
+  it('toggles the menu and closes it with Escape', () => {
+    renderNavigation();
+    const menu = screen.getByRole('button', { name: 'Menu' });
+    const links = document.getElementById('site-links');
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(menu);
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    expect(links).toHaveAttribute('data-open', 'true');
+    menu.focus();
+    fireEvent.keyDown(menu, { key: 'Escape' });
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveFocus();
   });
 
-  it('should have focus-visible styles on toggle buttons', () => {
-    render(
-      <BrowserRouter>
-        <ThemeProvider>
-          <Navigation />
-        </ThemeProvider>
-      </BrowserRouter>
-    );
-
-    const languageButton = screen.getByLabelText('Switch to Arabic');
-    const themeButton = screen.getByLabelText('Switch to dark theme');
-
-    expect(languageButton.className).toContain('focus-visible:ring-2 focus-visible:ring-primary-500');
-    expect(themeButton.className).toContain('focus-visible:ring-2 focus-visible:ring-primary-500');
+  it('provides accessible language and theme controls', () => {
+    renderNavigation();
+    fireEvent.click(screen.getByRole('button', { name: 'العربية' }));
+    expect(changeLanguage).toHaveBeenCalledWith('ar');
+    expect(localStorage.getItem('language')).toBe('ar');
+    const theme = screen.getByRole('button', { name: 'Dark mode' });
+    expect(theme).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(theme);
+    expect(theme).toHaveAttribute('aria-pressed', 'true');
+    expect(document.documentElement).toHaveClass('dark');
   });
 });
