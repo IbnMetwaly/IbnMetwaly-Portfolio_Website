@@ -10,7 +10,7 @@ export default function Footer() {
   const isArabic = i18n.language === 'ar';
 
   return (
-    <footer className="bg-white dark:bg-background-dark-surface border-t border-neutral-200 dark:border-neutral-700 py-2xl">
+    <footer className="pf-footer py-2xl">
       <div className="max-w-container mx-auto px-lg">
         <div className="grid md:grid-cols-3 gap-xl mb-xl">
           {/* About */}
@@ -20,8 +20,8 @@ export default function Footer() {
               alt="Khalid Metwaly"
               className="h-10 w-auto mb-md"
             />
-            <p className="text-small text-neutral-700 dark:text-neutral-300">
-              {t('footer.tagline')}
+            <p className="pf-tagline">
+              {isArabic ? "لغةٌ تُبنى… لا تُدرَّس فقط." : "Language grows beyond the lesson."}
             </p>
           </div>
 
