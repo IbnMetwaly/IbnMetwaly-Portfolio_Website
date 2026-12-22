@@ -28,6 +28,26 @@ describe('Two-page preview',()=>{
       await waitFor(()=>expect(document.activeElement?.id).toBe(id),{timeout:4000})
     })
   }
+  it('shows CV highlights in expandable bilingual career entries',async()=>{
+    openPage('/journey')
+    await screen.findByText('High School Arabic Language Learning Coach')
+    const cards=document.querySelectorAll<HTMLDetailsElement>('.career .pf-role details')
+    expect(cards).toHaveLength(5)
+    const aldar=cards[1]
+    fireEvent.click(aldar.querySelector('summary')!)
+    expect(aldar.open).toBe(true)
+    expect(aldar.textContent).toContain('14,000 to 31,000+ in four months')
+    expect(aldar.textContent).toContain('75% to 96.5%')
+    const button=aldar.querySelector('button')!
+    fireEvent.click(button)
+    const dialog=aldar.querySelector('dialog')!
+    expect(dialog.open).toBe(true)
+    fireEvent.click(dialog.querySelector('button')!)
+    await waitFor(()=>expect(document.activeElement===button).toBe(true))
+    await act(async()=>{await i18n.changeLanguage('ar')})
+    expect(aldar.textContent).toContain('خلال أربعة أشهر')
+    await act(async()=>{await i18n.changeLanguage('en')})
+  })
   it('links the ENS role to the project in both languages',async()=>{
     openPage('/journey')
     const link=await screen.findByText('Explore Preparing Future Writers')
