@@ -1,40 +1,10 @@
+import { site } from '../lib/site-content';
 import {useRef,useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {ZoomIn,ZoomOut,X} from 'lucide-react'
 
-const messages=[
-  {id:1, en:'Encouraging readers and staying in touch', ar:'تشجيع القراءة والتواصل مع الأسرة'},
-  {id:2, en:'Supporting learning and character', ar:'دعم التعلّم وتنمية الأخلاق'},
-  {id:3, en:'Patience with students and parents', ar:'الصبر مع الطلاب وأولياء الأمور'},
-  {id:4, en:'A memorable year of learning', ar:'عام دراسي لا يُنسى'},
-  {id:5, en:'Resources for learning Arabic as an additional language', ar:'موارد لتعلّم العربية لغةً إضافية'},
-  {id:6, en:'A handwritten portrait of a teacher', ar:'وصف طالب لمعلمه بخط يده'},
-  {id:7, en:'An aspiration to teach Arabic', ar:'طموح إلى تعليم اللغة العربية'},
-  {id:8, en:'Classroom management and teamwork', ar:'إدارة الصف والعمل الجماعي'},
-  {id:9, en:'Communication and creative lessons', ar:'التواصل والإبداع في التدريس'},
-  {id:10, en:'Individual attention in fourth grade', ar:'الاهتمام الفردي في الصف الرابع'},
-  {id:11, en:'Collaboration in Arabic lessons', ar:'التعاون في دروس اللغة العربية'},
-  {id:12, en:'Support for a reading initiative', ar:'دعم مبادرة للقراءة'},
-  {id:13, en:'Colleagues on classroom relationships', ar:'رأي الزملاء في العلاقات الصفية'},
-  {id:14, en:'A school appreciation message', ar:'رسالة تقدير من المدرسة'},
-  {id:15, en:'Adapting instruction to different learners', ar:'تنويع التدريس لتلبية احتياجات المتعلمين'},
-  {id:16, en:'Patience and professional commitment', ar:'الصبر والتفاني في العمل'},
-  {id:17, en:'Building a learner’s confidence', ar:'تعزيز ثقة المتعلّم'},
-  {id:18, en:'Appreciation for the year’s work', ar:'تقدير لجهود العام الدراسي'},
-  {id:19, en:'A teacher’s lasting influence', ar:'أثر المعلّم في طلابه'},
-  {id:20, en:'Appreciation for teaching and mentoring', ar:'تقدير للتعليم والتوجيه'},
-  {id:21, en:'Gratitude for kindness and encouragement', ar:'امتنان للّطف والتشجيع'},
-  {id:22, en:'A family’s farewell message', ar:'رسالة وداع من أسرة'},
-  {id:23, en:'The example a teacher sets', ar:'المعلم القدوة'},
-  {id:24, en:'Creating a welcoming classroom', ar:'توفير بيئة صفية مرحّبة'},
-  {id:25, en:'A new connection with Arabic', ar:'علاقة جديدة مع اللغة العربية'},
-  {id:26, en:'The importance of encouragement', ar:'أهمية التشجيع'},
-  {id:27, en:'A strong bond with a teacher', ar:'رابطة قوية بين الطالب ومعلمه'},
-  {id:28, en:'A message about motivation', ar:'رسالة عن التحفيز'},
-  {id:29, en:'Guidance inside and outside lessons', ar:'التوجيه داخل الصف وخارجه'},
-]
-type Message=typeof messages[number]
-const src=(id:number)=>'/testimonials/'+id+'.webp'
+type Message=typeof site.testimonials[number]
+const src=(id:number)=>site.testimonials.find(m=>m.id===id)?.image ?? ''
 
 export default function Testimonials(){
   const {i18n}=useTranslation()
@@ -52,8 +22,8 @@ export default function Testimonials(){
     <div className="pf-wrap pf-block">
       <h2 className="pf-title" id="voices">{tr('Testimonials','بكلماتهم')}</h2>
       <p className="pf-note">{tr('Messages from students, families and colleagues.','رسائل من الطلاب وأولياء الأمور والزملاء.')}</p>
-      <ul className="pf-voices">{messages.map(m=>{
-        const by=m.id===6||m.id===7?tr('Student','طالب'):m.id>=8&&m.id<=14?tr('Colleague','زميل'):tr('Parent','ولي أمر')
+      <ul className="pf-voices">{site.testimonials.filter(m=>m.enabled).map(m=>{
+        const by=m.author==='Student'?tr('Student','طالب'):m.author==='Colleague'?tr('Colleague','زميل'):tr('Parent','ولي أمر')
         const name=by+' · '+label(m)
         return <li key={m.id}>
           {failed.includes(m.id)?<div className="pf-note" role="status">{name} — {fallback}</div>:

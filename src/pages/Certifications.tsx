@@ -1,3 +1,4 @@
+import { site } from '../lib/site-content';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileImage, Search } from 'lucide-react';
@@ -28,14 +29,9 @@ const gallery = [
     ...asset, category: /\/Badge_/i.test(asset.path) ? 'badges' : 'development',
   })),
 ];
-const featuredNames = [
-  'Educational Leadership License',
-  'Teaching Arabic as a Foreign Language',
-  'Pedagogy and Teaching Skills',
-];
-const featured = featuredNames.flatMap(name => gallery.filter(asset => asset.en === name));
+const featured = site.featuredCertificates.flatMap(path => gallery.filter(asset => asset.path === path));
 const badges = gallery.filter(asset => asset.category === 'badges');
-const remaining = gallery.filter(asset => asset.category !== 'badges' && !featuredNames.includes(asset.en));
+const remaining = gallery.filter(asset => asset.category !== 'badges' && !site.featuredCertificates.includes(asset.path));
 const byNewest = (a: Credential, b: Credential) => Number(b.year ?? 0) - Number(a.year ?? 0);
 
 const filters = {
@@ -54,7 +50,7 @@ const labels = {
 } as const;
 const blob = getVercelBlobUrl();
 const assetUrl = (asset: Credential) => {
-  if (asset.path.startsWith('/images/certifications/')) return asset.path;
+  if (asset.path.startsWith('/')) return asset.path;
   return blob + '/' + asset.path.split('/').map(encodeURIComponent).join('/');
 };
 
@@ -68,7 +64,7 @@ function CredentialCard({ asset, arabic, priority = false }: { asset: Credential
   return (
     <article className={'cg-card' + (asset.category === 'badges' ? ' cg-card-badge' : '')}>
       <div className="cg-image">
-        {failed ? <span className="cg-unavailable"><FileImage size={20} aria-hidden="true" />
+        {/\.pdf(?:[?#]|$)/i.test(url) ? <span className="cg-unavailable"><FileImage size={20} aria-hidden="true"/> PDF</span> : failed ? <span className="cg-unavailable"><FileImage size={20} aria-hidden="true" />
           {arabic ? 'المعاينة غير متاحة' : 'Preview unavailable'}</span> :
           <img src={url} alt={arabic ? 'معاينة: ' + name : 'Preview: ' + name} loading={priority ? 'eager' : 'lazy'}
             decoding="async" onError={() => setFailed(true)} />}
@@ -93,7 +89,8 @@ export default function Certifications() {
   const { i18n } = useTranslation();
   const arabic = i18n.language.startsWith('ar');
   const [filter, setFilter] = useState<Filter>('all');
-  const visible = [...(filter === 'all' ? remaining : gallery.filter(asset => asset.category === filter))].sort(byNewest);
+  const visible = [...(filter === 'all' ? remaining : gallery.filter(asset => asset.category === filter))];
+  if (site.design.certificateOrder === 'newest') visible.sort(byNewest);
 
   return (
     <>

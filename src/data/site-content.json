@@ -1,0 +1,908 @@
+{
+  "version": 1,
+  "identity": {
+    "portrait": "/images/khalid-profile.png",
+    "logoLight": "/images/logo_light.webp",
+    "logoDark": "/images/logo_dark.webp"
+  },
+  "design": {
+    "colors": {
+      "slate-ink": "#2c3349",
+      "script-white": "#f7f5f0",
+      "deep-lapis": "#1a2744",
+      "copper": "#c68b3e",
+      "copper-text": "#e6ae65",
+      "signal-teal": "#1f8b8b",
+      "deep-teal": "#116969",
+      "platinum": "#d6d8df",
+      "alert": "#b03a3a"
+    },
+    "fonts": {
+      "enHeading": "Inter",
+      "enBody": "IBM Plex Sans",
+      "enEditorial": "Playfair Display",
+      "arHeading": "Cairo",
+      "arBody": "IBM Plex Sans Arabic",
+      "arEditorial": "Cairo"
+    },
+    "width": 73.25,
+    "radius": 1,
+    "heroLayout": "split",
+    "galleryLayout": "grid",
+    "certificateOrder": "newest"
+  },
+  "sections": [
+    {
+      "id": "about",
+      "type": "hero",
+      "label": {
+        "en": "About",
+        "ar": "نبذة"
+      },
+      "layout": "standard",
+      "enabled": true
+    },
+    {
+      "id": "journey",
+      "type": "career",
+      "label": {
+        "en": "Career timeline",
+        "ar": "المسيرة المهنية"
+      },
+      "layout": "standard",
+      "enabled": true
+    },
+    {
+      "id": "philosophy",
+      "type": "philosophy",
+      "label": {
+        "en": "Teaching philosophy",
+        "ar": "فلسفتي في التعليم"
+      },
+      "layout": "standard",
+      "enabled": true
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "label": {
+        "en": "Skills & education",
+        "ar": "المهارات والتعليم"
+      },
+      "layout": "standard",
+      "enabled": true
+    },
+    {
+      "id": "certifications",
+      "type": "certifications",
+      "label": {
+        "en": "Certifications",
+        "ar": "الشهادات"
+      },
+      "layout": "standard",
+      "enabled": true
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "label": {
+        "en": "Contact",
+        "ar": "تواصل معي"
+      },
+      "layout": "standard",
+      "enabled": true
+    }
+  ],
+  "roles": [
+    {
+      "id": "icademy",
+      "period": {
+        "en": "Current",
+        "ar": "حاليًا"
+      },
+      "title": {
+        "en": "High School Arabic Language Learning Coach",
+        "ar": "مدرب تعلم اللغة العربية للمرحلة الثانوية"
+      },
+      "school": {
+        "en": "iCademy Middle East",
+        "ar": "آي كاديمي الشرق الأوسط"
+      },
+      "city": {
+        "en": "Dubai",
+        "ar": "دبي"
+      },
+      "tags": {
+        "en": "Arabic coaching|Individual support",
+        "ar": "التدريب اللغوي|الدعم الفردي"
+      },
+      "summary": {
+        "en": "I support high school students through Arabic assignments and individual learning needs.",
+        "ar": "أدعم طلاب المرحلة الثانوية في مهام اللغة العربية وفق احتياجاتهم الفردية."
+      },
+      "highlights": {
+        "en": "Work with students on the parts of Arabic assignments they find difficult.|Plan individual interventions to support participation and progress.",
+        "ar": "أساعد الطلاب في تجاوز الصعوبات التي تواجههم في مهام العربية.|أضع خطط تدخل فردية لدعم المشاركة والتقدم."
+      },
+      "detail": {
+        "en": "I coach high school students in Arabic and plan individual interventions to support their participation and progress.",
+        "ar": "أدرّب طلاب المرحلة الثانوية على مهارات اللغة العربية، وأضع خطط تدخل فردية لدعم مشاركتهم وتقدّمهم."
+      }
+    },
+    {
+      "id": "aldar",
+      "period": {
+        "en": "2024–2025",
+        "ar": "٢٠٢٤–٢٠٢٥"
+      },
+      "title": {
+        "en": "Ministry of Education (MoE) Subjects Lead",
+        "ar": "مسؤول مواد وزارة التربية والتعليم"
+      },
+      "school": {
+        "en": "Aldar Education",
+        "ar": "الدار للتعليم"
+      },
+      "city": {
+        "en": "Ras Al Khaimah",
+        "ar": "رأس الخيمة"
+      },
+      "tags": {
+        "en": "Curriculum leadership|Reading|Assessment",
+        "ar": "قيادة المناهج|القراءة|التقييم"
+      },
+      "summary": {
+        "en": "I led MoE curriculum implementation and supported teachers through coaching and a digital reading initiative at Al Kharran.",
+        "ar": "قدت تطبيق مناهج الوزارة، ودعمت المعلمين بالتوجيه ومبادرة للقراءة الرقمية في مدرسة الخران."
+      },
+      "highlights": {
+        "en": "Developed policies, schemes of work and improvement plans aligned with MoE frameworks.|Used lesson observations and data to plan teacher coaching and follow-up actions.|BravoBravo story counts rose from 14,000 to 31,000+ in four months.|Arabic benchmark attainment rose from 75% to 96.5% in one academic year; 83% met or exceeded expected progress.",
+        "ar": "طوّرت السياسات وخطط توزيع المنهج وخطط التحسين وفق أطر الوزارة.|وظّفت ملاحظات الزيارات الصفية والبيانات لتخطيط توجيه المعلمين ومتابعتهم.|ارتفع عدد القصص المقروءة على برافو برافو من ١٤ ألفًا إلى أكثر من ٣١ ألفًا خلال أربعة أشهر.|ارتفعت نسبة تحقيق معيار التحصيل في اختبار العربية من ٧٥٪ إلى ٩٦٫٥٪ خلال عام دراسي، وحقق ٨٣٪ من الطلاب التقدم المتوقع أو تجاوزوه."
+      },
+      "detail": {
+        "en": "I oversaw curriculum implementation and instructional quality for MoE subjects, developed improvement plans and coached teachers. The team tracked reading activity and Arabic benchmark results separately.",
+        "ar": "أشرفت على تطبيق المناهج وجودة التدريس في مواد الوزارة، وطوّرت خطط التحسين ووجّهت المعلمين. وتابع الفريق نشاط القراءة ونتائج اختبار العربية المعياري كلًا على حدة."
+      }
+    },
+    {
+      "id": "ens",
+      "period": {
+        "en": "2017–2024",
+        "ar": "٢٠١٧–٢٠٢٤"
+      },
+      "title": {
+        "en": "Arabic Teacher & Curriculum Coordinator",
+        "ar": "معلم لغة عربية ومنسق مناهج"
+      },
+      "school": {
+        "en": "Emirates National School",
+        "ar": "مدرسة الإمارات الوطنية"
+      },
+      "city": {
+        "en": "Al Ain",
+        "ar": "العين"
+      },
+      "tags": {
+        "en": "Arabic A & B|Curriculum|EdTech",
+        "ar": "العربية أ وب|المناهج|تقنيات التعليم"
+      },
+      "summary": {
+        "en": "I taught Arabic and coordinated curriculum planning, assessment and digital literacy initiatives.",
+        "ar": "درّست العربية ونسّقت تخطيط المناهج والتقييم ومبادرات القراءة الرقمية."
+      },
+      "highlights": {
+        "en": "Aligned curriculum, assessments and instructional planning with learning goals.|Represented the National Curriculum and Al Ain campus during the Toddle rollout, supporting onboarding and content review.|Coordinated reading initiatives. ENS recorded 68,000+ BravoBravo stories and ranked first among 180 schools globally.|ENS ranked second locally and third globally on iReadArabic. I also designed and published the school’s digital portfolio for the Sharjah Award.",
+        "ar": "واءمت المناهج والتقييمات والتخطيط التعليمي مع أهداف التعلم.|مثّلت المنهاج الوطني وفرع العين في إطلاق تودل، ودعمت تدريب المعلمين ومراجعة المحتوى.|نسّقت مبادرات القراءة. تجاوز عدد القصص على برافو برافو ٦٨ ألفًا، وحلّت المدرسة أولى عالميًا بين ١٨٠ مدرسة.|حلّت المدرسة ثانية محليًا وثالثة عالميًا على اقرأ بالعربية. وصمّمت ونشرت الملف الرقمي للمدرسة لجائزة الشارقة."
+      },
+      "detail": {
+        "en": "I combined classroom teaching with curriculum coordination, assessment planning and teacher support. I helped align curriculum requirements with Toddle, designed the Preparing Future Writers website and published the school’s digital portfolio for the Sharjah Award.",
+        "ar": "جمعت بين التدريس وتنسيق المناهج وتخطيط التقييم ودعم المعلمين. وساعدت في مواءمة متطلبات المنهاج مع تودل، وصمّمت موقع إعداد كتّاب المستقبل ونشرت ملف المدرسة الرقمي لجائزة الشارقة."
+      }
+    },
+    {
+      "id": "sis",
+      "period": {
+        "en": "2013–2017",
+        "ar": "٢٠١٣–٢٠١٧"
+      },
+      "title": {
+        "en": "Arabic Teacher",
+        "ar": "معلم لغة عربية"
+      },
+      "school": {
+        "en": "Salahaldin International School",
+        "ar": "مدرسة صلاح الدين الدولية"
+      },
+      "city": {
+        "en": "Cairo",
+        "ar": "القاهرة"
+      },
+      "tags": {
+        "en": "Assessment|Lesson planning",
+        "ar": "التقييم|تخطيط الدروس"
+      },
+      "summary": {
+        "en": "I planned student-centered Arabic lessons and used ongoing assessment to adapt instruction.",
+        "ar": "خططت لدروس عربية تتمحور حول الطالب، وكيّفت التدريس بالاستناد إلى التقييم المستمر."
+      },
+      "highlights": {
+        "en": "Developed engaging lesson plans aligned with curriculum standards.|Created classroom activities for learners with different starting points.|Monitored progress through regular assessments and collaborated with school leadership to maintain teaching quality.",
+        "ar": "أعددت خطط دروس مشوقة تتوافق مع معايير المنهاج.|صمّمت أنشطة صفية تراعي تفاوت مستويات المتعلمين.|تابعت التقدم بالتقييم المنتظم وتعاونت مع القيادة المدرسية للحفاظ على جودة التدريس."
+      },
+      "detail": {
+        "en": "I developed Arabic lessons and interactive activities, monitored student progress and worked with colleagues to maintain instructional quality.",
+        "ar": "طوّرت دروس العربية وأنشطة تفاعلية، وتابعت تقدم الطلاب وعملت مع الزملاء للحفاظ على جودة التعليم."
+      }
+    },
+    {
+      "id": "ict",
+      "period": {
+        "en": "2012–2013",
+        "ar": "٢٠١٢–٢٠١٣"
+      },
+      "title": {
+        "en": "Arabic Language Instructor",
+        "ar": "مدرس اللغة العربية للناطقين بغيرها"
+      },
+      "school": {
+        "en": "International Center for Teaching Arabic",
+        "ar": "المركز الدولي لتعليم اللغة العربية"
+      },
+      "city": {
+        "en": "Cairo",
+        "ar": "القاهرة"
+      },
+      "tags": {
+        "en": "Conversation|Arabic as a foreign language",
+        "ar": "المحادثة|العربية للناطقين بغيرها"
+      },
+      "summary": {
+        "en": "I taught Arabic to speakers of other languages through personalized, communicative courses.",
+        "ar": "درّست العربية للناطقين بغيرها عبر دورات تراعي احتياجات المتعلمين وتركّز على التواصل."
+      },
+      "highlights": {
+        "en": "Designed personalized Arabic courses for non-native speakers.|Used communicative and immersive teaching strategies.|Built opportunities to practise Arabic in everyday situations.",
+        "ar": "صمّمت دورات عربية مخصصة للناطقين بغيرها.|استخدمت استراتيجيات التعليم التواصلي والانغماس اللغوي.|أتحت فرصًا لممارسة العربية في مواقف الحياة اليومية."
+      },
+      "detail": {
+        "en": "I designed and delivered Arabic courses around learners’ needs, using conversation and immersion to build practical language skills.",
+        "ar": "صمّمت وقدّمت دورات عربية وفق احتياجات المتعلمين، مستخدمًا المحادثة والانغماس لبناء مهارات لغوية عملية."
+      }
+    }
+  ],
+  "copy": {
+    "profile.001": {
+      "en": "Khalid Metwaly",
+      "ar": "خالد متولي"
+    },
+    "profile.002": {
+      "en": "I work with teachers to plan Arabic lessons, assess what students understand and choose the right support for their next step. My work spans 14+ years in Egypt and the UAE, teaching native speakers and learners of Arabic as an additional language.",
+      "ar": "أعمل مع المعلمين على تخطيط دروس العربية، وتقييم ما فهمه الطلاب، واختيار الدعم المناسب لكل متعلّم. تمتد خبرتي لأكثر من ١٤ عامًا في مصر والإمارات، في تعليم العربية للناطقين بها وبغيرها."
+    },
+    "profile.003": {
+      "en": "About & Credentials",
+      "ar": "نبذة ومؤهلات"
+    },
+    "profile.004": {
+      "en": "Arabic Language Specialist & Educational Leader",
+      "ar": "متخصص في اللغة العربية وقيادي تربوي"
+    },
+    "profile.005": {
+      "en": "Download CV",
+      "ar": "تحميل السيرة الذاتية"
+    },
+    "profile.006": {
+      "en": "Explore my work",
+      "ar": "اطّلع على أعمالي"
+    },
+    "profile.007": {
+      "en": "On this page",
+      "ar": "في هذه الصفحة"
+    },
+    "profile.008": {
+      "en": "Teaching philosophy",
+      "ar": "فلسفتي في التعليم"
+    },
+    "profile.009": {
+      "en": "Career",
+      "ar": "مسيرتي"
+    },
+    "profile.010": {
+      "en": "Timeline",
+      "ar": "المهنية"
+    },
+    "profile.011": {
+      "en": "From teaching Arabic in Cairo to leading curriculum work in the UAE.",
+      "ar": "من تدريس العربية في القاهرة إلى قيادة تطوير المناهج في الإمارات."
+    },
+    "profile.012": {
+      "en": "Read the Al Kharran case study",
+      "ar": "اقرأ تجربة مدرسة الخران"
+    },
+    "profile.013": {
+      "en": "Explore Preparing Future Writers",
+      "ar": "استكشف مشروع إعداد كتّاب المستقبل"
+    },
+    "profile.014": {
+      "en": "Key highlights",
+      "ar": "أبرز المحطات"
+    },
+    "profile.015": {
+      "en": "View full details",
+      "ar": "عرض التفاصيل كاملة"
+    },
+    "profile.016": {
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    "profile.017": {
+      "en": "About the role",
+      "ar": "عن الدور"
+    },
+    "profile.018": {
+      "en": "Key highlights",
+      "ar": "أبرز المحطات"
+    },
+    "profile.019": {
+      "en": "Teaching philosophy",
+      "ar": "فلسفتي في التعليم"
+    },
+    "profile.020": {
+      "en": "When a student finishes a story, I want to hear what they think happened and which words led them there. Their answer helps me decide whether to revisit vocabulary, model an inference or offer a more challenging text.",
+      "ar": "عندما ينتهي الطالب من قراءة قصة، أسأله عمّا فهمه، وعن الكلمات التي قادته إلى هذا الفهم. ومن إجابته أحدد إن كنا بحاجة إلى مراجعة المفردات، أو التدرّب على الاستنتاج، أو الانتقال إلى نص أكثر تحديًا."
+    },
+    "profile.021": {
+      "en": "Skills & education",
+      "ar": "المهارات والتعليم"
+    },
+    "profile.022": {
+      "en": "Curriculum & assessment",
+      "ar": "المناهج والتقييم"
+    },
+    "profile.023": {
+      "en": "Arabic A and B, UAE Ministry standards, IB Primary Years Programme and Arabic Benchmark Test analysis.",
+      "ar": "العربية للناطقين بها وبغيرها، ومعايير وزارة التربية والتعليم الإماراتية، وبرنامج السنوات الابتدائية للبكالوريا الدولية، وتحليل نتائج اختبار العربية المعياري."
+    },
+    "profile.024": {
+      "en": "Teacher development & technology",
+      "ar": "تطوير المعلمين والتقنية"
+    },
+    "profile.025": {
+      "en": "Instructional coaching, lesson observation and teacher training on Toddle, BravoBravo and iReadArabic.",
+      "ar": "التوجيه التربوي والملاحظة الصفية وتدريب المعلمين على استخدام منصات تودل وبرافو برافو وأقرأ بالعربية."
+    },
+    "profile.026": {
+      "en": "Education",
+      "ar": "المؤهلات العلمية"
+    },
+    "profile.027": {
+      "en": "BA in Arabic Language and Literature, Cairo University (2011)",
+      "ar": "ليسانس اللغة العربية وآدابها، جامعة القاهرة (٢٠١١)"
+    },
+    "profile.028": {
+      "en": "Pedagogy and Teaching Skills, Ain Shams University (2015)",
+      "ar": "أصول التربية ومهارات التدريس، جامعة عين شمس (٢٠١٥)"
+    },
+    "impact.001": {
+      "en": "Impact & Recognition",
+      "ar": "الأثر والتقدير"
+    },
+    "impact.002": {
+      "en": "Were students reading more Arabic stories? And how well did they understand what they read? At Al Kharran Primary School, our team needed a different measure for each question.",
+      "ar": "هل يقرأ الطلاب قصصًا عربية أكثر؟ وإلى أي مدى يفهمون ما يقرؤون؟ في مدرسة الخران الابتدائية، احتجنا إلى مقياس مختلف للإجابة عن كل سؤال."
+    },
+    "impact.003": {
+      "en": "The challenge",
+      "ar": "التحدي"
+    },
+    "impact.004": {
+      "en": "The story count on BravoBravo told us how much students read. To plan support, teachers also needed to know which reading skills students could use independently.",
+      "ar": "أظهر لنا عدد القصص على منصة برافو برافو حجم القراءة. ولتخطيط الدعم، احتاج المعلمون أيضًا إلى معرفة مهارات القراءة التي يتقنها الطلاب باستقلالية."
+    },
+    "impact.005": {
+      "en": "What we changed",
+      "ar": "ما غيّرناه"
+    },
+    "impact.006": {
+      "en": "As MoE Subjects Lead, I worked with teachers to make digital reading part of regular Arabic practice. We used classroom observations and coaching conversations to plan follow-up support.",
+      "ar": "بصفتي مسؤول المواد الوزارية، عملت مع المعلمين على جعل القراءة الرقمية جزءًا من الممارسة المنتظمة في دروس العربية. واستندنا إلى الزيارات الصفية وجلسات التوجيه لتخطيط الدعم اللاحق."
+    },
+    "impact.007": {
+      "en": "What we measured",
+      "ar": "كيف قسنا الأثر"
+    },
+    "impact.008": {
+      "en": "Our students read more stories on BravoBravo. We tracked that activity through platform reports. Separately, the team used Arabic Benchmark Test results to review attainment and progress against expectations.",
+      "ar": "قرأ طلابنا قصصًا أكثر على برافو برافو، وتابعنا هذا النشاط عبر تقارير المنصة. ولتقييم التحصيل والتقدم مقارنةً بالمستوى المتوقع، حلّل الفريق نتائج اختبار اللغة العربية المعياري بشكل مستقل."
+    },
+    "impact.009": {
+      "en": "Khalid Metwaly",
+      "ar": "خالد متولي"
+    },
+    "impact.010": {
+      "en": "Al Kharran Primary School, Ras Al Khaimah",
+      "ar": "مدرسة الخران الابتدائية، رأس الخيمة"
+    },
+    "impact.011": {
+      "en": "Beyond the story count",
+      "ar": "ما وراء عدد القصص"
+    },
+    "impact.012": {
+      "en": "Al Kharran team results",
+      "ar": "نتائج فريق مدرسة الخران"
+    },
+    "impact.013": {
+      "en": "BravoBravo reading activity",
+      "ar": "نشاط القراءة على برافو برافو"
+    },
+    "impact.014": {
+      "en": "stories read in four months",
+      "ar": "قصة مقروءة خلال أربعة أشهر"
+    },
+    "impact.015": {
+      "en": "Arabic Benchmark Test (ABT) attainment",
+      "ar": "التحصيل في اختبار اللغة العربية المعياري (ABT)"
+    },
+    "impact.016": {
+      "en": "A gain of 21.5 percentage points in one academic year",
+      "ar": "ارتفاع بمقدار 21.5 نقطة مئوية خلال عام دراسي واحد"
+    },
+    "impact.017": {
+      "en": "ABT progress",
+      "ar": "التقدم في الاختبار المعياري (ABT)"
+    },
+    "impact.018": {
+      "en": "of students met or exceeded expected progress that academic year",
+      "ar": "من الطلاب حققوا التقدم المتوقع أو تجاوزوه في العام الدراسي نفسه"
+    },
+    "impact.019": {
+      "en": "Nomination",
+      "ar": "ترشيح"
+    },
+    "impact.020": {
+      "en": "School recognition",
+      "ar": "تكريم المدرسة"
+    },
+    "impact.021": {
+      "en": "Emirates National School, Al Ain",
+      "ar": "مدرسة الإمارات الوطنية، العين"
+    },
+    "impact.022": {
+      "en": "Preparing Future Writers",
+      "ar": "إعداد كتّاب المستقبل"
+    },
+    "impact.023": {
+      "en": "I designed and published the school’s digital portfolio for the Sharjah Award for Educational Excellence, bringing the writing project together in one place.",
+      "ar": "صمّمت ونشرت ملف المدرسة الرقمي للمشاركة في جائزة الشارقة للتفوق والتميز التربوي، وجمعت فيه أعمال مشروع إعداد كتّاب المستقبل."
+    },
+    "impact.024": {
+      "en": "Visit the project",
+      "ar": "زيارة المشروع"
+    }
+  },
+  "testimonials": [
+    {
+      "id": 1,
+      "en": "Encouraging readers and staying in touch",
+      "ar": "تشجيع القراءة والتواصل مع الأسرة",
+      "image": "/testimonials/1.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 2,
+      "en": "Supporting learning and character",
+      "ar": "دعم التعلّم وتنمية الأخلاق",
+      "image": "/testimonials/2.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 3,
+      "en": "Patience with students and parents",
+      "ar": "الصبر مع الطلاب وأولياء الأمور",
+      "image": "/testimonials/3.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 4,
+      "en": "A memorable year of learning",
+      "ar": "عام دراسي لا يُنسى",
+      "image": "/testimonials/4.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 5,
+      "en": "Resources for learning Arabic as an additional language",
+      "ar": "موارد لتعلّم العربية لغةً إضافية",
+      "image": "/testimonials/5.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 6,
+      "en": "A handwritten portrait of a teacher",
+      "ar": "وصف طالب لمعلمه بخط يده",
+      "image": "/testimonials/6.webp",
+      "enabled": true,
+      "author": "Student"
+    },
+    {
+      "id": 7,
+      "en": "An aspiration to teach Arabic",
+      "ar": "طموح إلى تعليم اللغة العربية",
+      "image": "/testimonials/7.webp",
+      "enabled": true,
+      "author": "Student"
+    },
+    {
+      "id": 8,
+      "en": "Classroom management and teamwork",
+      "ar": "إدارة الصف والعمل الجماعي",
+      "image": "/testimonials/8.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 9,
+      "en": "Communication and creative lessons",
+      "ar": "التواصل والإبداع في التدريس",
+      "image": "/testimonials/9.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 10,
+      "en": "Individual attention in fourth grade",
+      "ar": "الاهتمام الفردي في الصف الرابع",
+      "image": "/testimonials/10.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 11,
+      "en": "Collaboration in Arabic lessons",
+      "ar": "التعاون في دروس اللغة العربية",
+      "image": "/testimonials/11.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 12,
+      "en": "Support for a reading initiative",
+      "ar": "دعم مبادرة للقراءة",
+      "image": "/testimonials/12.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 13,
+      "en": "Colleagues on classroom relationships",
+      "ar": "رأي الزملاء في العلاقات الصفية",
+      "image": "/testimonials/13.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 14,
+      "en": "A school appreciation message",
+      "ar": "رسالة تقدير من المدرسة",
+      "image": "/testimonials/14.webp",
+      "enabled": true,
+      "author": "Colleague"
+    },
+    {
+      "id": 15,
+      "en": "Adapting instruction to different learners",
+      "ar": "تنويع التدريس لتلبية احتياجات المتعلمين",
+      "image": "/testimonials/15.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 16,
+      "en": "Patience and professional commitment",
+      "ar": "الصبر والتفاني في العمل",
+      "image": "/testimonials/16.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 17,
+      "en": "Building a learner’s confidence",
+      "ar": "تعزيز ثقة المتعلّم",
+      "image": "/testimonials/17.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 18,
+      "en": "Appreciation for the year’s work",
+      "ar": "تقدير لجهود العام الدراسي",
+      "image": "/testimonials/18.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 19,
+      "en": "A teacher’s lasting influence",
+      "ar": "أثر المعلّم في طلابه",
+      "image": "/testimonials/19.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 20,
+      "en": "Appreciation for teaching and mentoring",
+      "ar": "تقدير للتعليم والتوجيه",
+      "image": "/testimonials/20.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 21,
+      "en": "Gratitude for kindness and encouragement",
+      "ar": "امتنان للّطف والتشجيع",
+      "image": "/testimonials/21.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 22,
+      "en": "A family’s farewell message",
+      "ar": "رسالة وداع من أسرة",
+      "image": "/testimonials/22.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 23,
+      "en": "The example a teacher sets",
+      "ar": "المعلم القدوة",
+      "image": "/testimonials/23.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 24,
+      "en": "Creating a welcoming classroom",
+      "ar": "توفير بيئة صفية مرحّبة",
+      "image": "/testimonials/24.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 25,
+      "en": "A new connection with Arabic",
+      "ar": "علاقة جديدة مع اللغة العربية",
+      "image": "/testimonials/25.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 26,
+      "en": "The importance of encouragement",
+      "ar": "أهمية التشجيع",
+      "image": "/testimonials/26.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 27,
+      "en": "A strong bond with a teacher",
+      "ar": "رابطة قوية بين الطالب ومعلمه",
+      "image": "/testimonials/27.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 28,
+      "en": "A message about motivation",
+      "ar": "رسالة عن التحفيز",
+      "image": "/testimonials/28.webp",
+      "enabled": true,
+      "author": "Parent"
+    },
+    {
+      "id": 29,
+      "en": "Guidance inside and outside lessons",
+      "ar": "التوجيه داخل الصف وخارجه",
+      "image": "/testimonials/29.webp",
+      "enabled": true,
+      "author": "Parent"
+    }
+  ],
+  "impactSections": [
+    {
+      "type": "caseStudy",
+      "enabled": true,
+      "layout": "standard"
+    },
+    {
+      "type": "recognition",
+      "enabled": true,
+      "layout": "standard"
+    },
+    {
+      "type": "testimonials",
+      "enabled": true,
+      "layout": "standard"
+    },
+    {
+      "type": "project",
+      "enabled": true,
+      "layout": "standard"
+    }
+  ],
+  "contact": {
+    "email": "k.metwaly@hotmail.com",
+    "phone": "+971545009890",
+    "phoneDisplay": "+971 54 500 9890",
+    "linkedin": "https://linkedin.com/in/ibnmetwaly",
+    "projectUrl": "https://aacens.wixsite.com/futurewriters",
+    "cvEn": "/cv/en.pdf",
+    "cvAr": "/cv/ar.pdf",
+    "cvNameEn": "Khalid Metwaly_2026.pdf",
+    "cvNameAr": "خالد متولي_2026.pdf"
+  },
+  "navigation": {
+    "about": {
+      "en": "About & Credentials",
+      "ar": "نبذة ومؤهلات"
+    },
+    "impact": {
+      "en": "Impact & Recognition",
+      "ar": "الأثر والتقدير"
+    },
+    "contact": {
+      "en": "Contact",
+      "ar": "تواصل معي"
+    },
+    "tagline": {
+      "en": "Language grows beyond the lesson.",
+      "ar": "لغةٌ تُبنى… لا تُدرَّس فقط."
+    }
+  },
+  "recognition": [
+    {
+      "id": "award3",
+      "title": {
+        "en": "Education Impact Leadership Award",
+        "ar": "جائزة قيادة الأثر التعليمي"
+      },
+      "organization": {
+        "en": "World Education Summit - Dubai",
+        "ar": "قمة التعليم العالمية - دبي"
+      },
+      "description": {
+        "en": "World Education Summit - Dubai",
+        "ar": "قمة التعليم العالمية - دبي"
+      },
+      "category": {
+        "en": "Nomination",
+        "ar": "ترشيح"
+      },
+      "year": "2026",
+      "image": "Awards/WES_Dubai_2026.jpg",
+      "enabled": true
+    },
+    {
+      "id": "award4",
+      "title": {
+        "en": "Excellence in Education Award",
+        "ar": "جائزة التميز في التعليم"
+      },
+      "organization": {
+        "en": "Education 2.0 Conference - Dubai",
+        "ar": "مؤتمر التعليم 2.0 - دبي"
+      },
+      "description": {
+        "en": "Selected for accomplishments, ethical practices, and demonstrated history of creativity and innovation in education.",
+        "ar": "تقديرًا للإنجازات والممارسات الأخلاقية، ولسجل حافل بالإبداع والابتكار في مجال التعليم."
+      },
+      "category": {
+        "en": "Education 2.0 Conference - Dubai",
+        "ar": "مؤتمر التعليم 2.0 - دبي"
+      },
+      "year": "2025",
+      "image": "Awards/Education2.0_Dubai_2025.png",
+      "enabled": true
+    },
+    {
+      "id": "award1",
+      "title": {
+        "en": "App Whisperer Award",
+        "ar": "جائزة App Whisperer"
+      },
+      "organization": {
+        "en": "Al-Kharran School",
+        "ar": "مدرسة الخران"
+      },
+      "description": {
+        "en": "Recognition for outstanding integration of educational technology",
+        "ar": "تقدير للتكامل المتميز للتكنولوجيا التعليمية"
+      },
+      "category": {
+        "en": "Al-Kharran School",
+        "ar": "مدرسة الخران"
+      },
+      "year": "2025",
+      "image": "Awards/Aldar_TAW_2025.png",
+      "enabled": true
+    },
+    {
+      "id": "award5",
+      "title": {
+        "en": "BravoBravo App",
+        "ar": "تطبيق براڤوبراڤو"
+      },
+      "organization": {
+        "en": "BravoBravo Platform",
+        "ar": "شركة براڤو سوفتوير"
+      },
+      "description": {
+        "en": "Emirates National School, Al Ain",
+        "ar": "مدرسة الإمارات الوطنية، العين"
+      },
+      "category": {
+        "en": "School recognition",
+        "ar": "تكريم المدرسة"
+      },
+      "year": "2021",
+      "image": "Recognition/ENS_BravoBravo_2021-2022.png",
+      "enabled": true
+    },
+    {
+      "id": "award6",
+      "title": {
+        "en": "iReadArabic Excellence",
+        "ar": "منصة أقرأ بالعربية"
+      },
+      "organization": {
+        "en": "iReadArabic Platform",
+        "ar": "شركة المفكرون الصغار / مدرسة الإمارات الوطنية - العين"
+      },
+      "description": {
+        "en": "Emirates National School, Al Ain",
+        "ar": "مدرسة الإمارات الوطنية، العين"
+      },
+      "category": {
+        "en": "School recognition",
+        "ar": "تكريم المدرسة"
+      },
+      "year": "2020",
+      "image": "Recognition/ENS_iReadArabic_2020.png",
+      "enabled": true
+    },
+    {
+      "id": "award2",
+      "title": {
+        "en": "Outstanding Teacher",
+        "ar": "المعلم المتميز"
+      },
+      "organization": {
+        "en": "Emirates National Schools",
+        "ar": "مدارس الإمارات الوطنية"
+      },
+      "description": {
+        "en": "Excellence in teaching and student engagement",
+        "ar": "التميز في التدريس ومشاركة الطلاب"
+      },
+      "category": {
+        "en": "Emirates National Schools",
+        "ar": "مدارس الإمارات الوطنية"
+      },
+      "year": "2019",
+      "image": "Recognition/ENS_Outstanding Teacher_2019.png",
+      "enabled": true
+    }
+  ],
+  "media": [],
+  "featuredCertificates": [
+    "/images/certifications/leader-redacted.webp",
+    "Qualifications/Licenses/TAFL_ICT_2012.jpg",
+    "Qualifications/Licenses/Teaching Certificate_2015.png"
+  ]
+}

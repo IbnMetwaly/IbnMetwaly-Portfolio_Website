@@ -1,3 +1,4 @@
+import { site } from '../lib/site-content';
 import {cvDownload} from '../lib/cv'
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +21,7 @@ export default function Contact() {
     '',
     formData.message
   ].join('\r\n').replace(/\r?\n/g, '\r\n');
-  const emailDraft = 'mailto:k.metwaly@hotmail.com?subject=' +
+  const emailDraft = 'mailto:'+site.contact.email+'?subject=' +
     encodeURIComponent(formData.subject.replace(/[\r\n]/g, ' ')) + '&body=' + encodeURIComponent(draftBody);
 
   const fadeInUp = {
@@ -180,27 +181,27 @@ export default function Contact() {
 
                 <div className="space-y-lg mb-xl">
                   <a
-                    href="mailto:k.metwaly@hotmail.com"
+                    href={"mailto:"+site.contact.email}
                     className="flex items-center space-x-md rtl:space-x-reverse hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                   >
                     <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
                       <Mail className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                     </div>
-                    <span className="text-body">{t('contact.info.email')}</span>
+                    <span className="text-body">{site.contact.email}</span>
                   </a>
 
                   <a
-                    href="tel:+971545009890"
+                    href={"tel:"+site.contact.phone}
                     className="flex items-center space-x-md rtl:space-x-reverse hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                   >
                     <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
                       <Phone className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                     </div>
-                    <span className="text-body">{t('contact.info.phone')}</span>
+                    <span className="text-body">{site.contact.phoneDisplay}</span>
                   </a>
 
                   <a
-                    href="https://linkedin.com/in/ibnmetwaly"
+                    href={site.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center space-x-md rtl:space-x-reverse hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -208,7 +209,7 @@ export default function Contact() {
                     <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
                       <Linkedin className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                     </div>
-                    <span className="text-body">{t('contact.info.linkedin')}<span className="sr-only"> (opens in a new tab)</span></span>
+                    <span className="text-body">{site.contact.linkedin}<span className="sr-only"> (opens in a new tab)</span></span>
                   </a>
                 </div>
 
@@ -222,7 +223,7 @@ export default function Contact() {
                   </a>
 
                   <a
-                    href="https://aacens.wixsite.com/futurewriters"
+                    href={site.contact.projectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="pf-secondary w-full"
