@@ -12,48 +12,26 @@ export default function Contact() {
     subject: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
-
+  const [draftOpened, setDraftOpened] = useState(false);
   const arabic = i18n.language.startsWith('ar');
   const draftBody = [
     (arabic ? 'الاسم' : 'Name') + ': ' + formData.name,
     (arabic ? 'البريد الإلكتروني' : 'Email') + ': ' + formData.email,
     '',
     formData.message
-  ].join('\n');
+  ].join('\r\n').replace(/\r?\n/g, '\r\n');
   const emailDraft = 'mailto:k.metwaly@hotmail.com?subject=' +
-    encodeURIComponent(formData.subject) + '&body=' + encodeURIComponent(draftBody);
+    encodeURIComponent(formData.subject.replace(/[\r\n]/g, ' ')) + '&body=' + encodeURIComponent(draftBody);
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
-    try {
-      const response = await fetch('https://yvuaka9diyhj4flq.supabase.co/functions/v1/contact-form', {
-        method: 'POST',
-        signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      if (!response.ok) throw new Error('Failed to send message');
-
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      setSubmitStatus('error');
-    } finally {
-      window.clearTimeout(timeout);
-      setIsSubmitting(false);
-    }
+    setDraftOpened(true);
+    window.location.href = emailDraft;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -168,29 +146,22 @@ export default function Contact() {
                   />
                 </div>
 
-                {submitStatus && (
-                  <div
-                    className="pf-form-status p-lg rounded-md" data-state={submitStatus}
-                    role={submitStatus === 'error' ? 'alert' : 'status'}>
-                    {submitStatus === 'success' ? t('contact.form.success') : <>
-                      <p>{arabic ? 'تعذّر الإرسال المباشر. يمكنك فتح مسودة بريد إلكتروني تتضمن رسالتك.' :
-                        'Direct sending failed. Open an email draft with your message to send it from your email app.'}</p>
-                      <a className="pf-link inline-block mt-3" href={emailDraft}>
-                        {arabic ? 'فتح مسودة بريد إلكتروني' : 'Open email draft'}
-                      </a>
-                    </>}
+                <p className="text-body text-neutral-700 dark:text-neutral-300">
+                  {arabic ? 'سيفتح زر الإرسال مسودة في تطبيق بريدك الإلكتروني. اضغط إرسال في التطبيق لإرسال الرسالة.' :
+                    'Send message opens a draft in your email app. Select Send in the app to deliver it.'}
+                </p>
+                {draftOpened && (
+                  <div className="pf-form-status p-lg rounded-md" data-state="draft" role="status">
+                    <p>{arabic ? 'إذا لم يفتح تطبيق البريد، يمكنك فتح المسودة مجددًا.' :
+                      'If your email app did not open, you can open the draft again.'}</p>
+                    <a className="pf-link inline-block mt-3" href={emailDraft}>
+                      {arabic ? 'فتح مسودة بريد إلكتروني' : 'Open email draft'}
+                    </a>
                   </div>
                 )}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="pf-btn pf-contact-submit disabled:opacity-50 disabled:cursor-not-allowed"
-                >
+                <button type="submit" className="pf-btn pf-contact-submit">
                   <Send className="w-5 h-5" />
-                  <span>
-                    {isSubmitting ? t('contact.form.sending') : t('contact.form.submit')}
-                  </span>
+                  <span>{arabic ? 'إرسال الرسالة' : 'Send message'}</span>
                 </button>
               </form>
             </motion.div>
