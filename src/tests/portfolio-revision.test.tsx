@@ -91,6 +91,26 @@ describe('Two-page preview',()=>{
     fireEvent.click(zoom)
     expect(zoom.getAttribute('aria-pressed')).toBe('true')
   },12000)
+  it('offers a populated email draft when direct messaging fails',async()=>{
+    const previousFetch=globalThis.fetch
+    globalThis.fetch=vi.fn().mockRejectedValue(new Error('Unavailable'))
+    try {
+      openPage('/contact')
+      await waitFor(()=>expect(document.querySelector('#name')).toBeTruthy())
+      for(const [id,value] of Object.entries({name:'Example Visitor',email:'visitor@example.com',subject:'Collaboration',message:'A sample message'})){
+        fireEvent.change(document.querySelector('#'+id)!,{target:{value}})
+      }
+      fireEvent.submit(document.querySelector('#name')!.closest('form')!)
+      const link=await screen.findByRole('link',{name:'Open email draft'})
+      const href=decodeURIComponent(link.getAttribute('href')!)
+      expect(href).toContain('mailto:k.metwaly@hotmail.com')
+      expect(href).toContain('Collaboration')
+      expect(href).toContain('A sample message')
+      expect((document.querySelector('#message') as HTMLTextAreaElement).value).toBe('A sample message')
+    } finally {
+      globalThis.fetch=previousFetch
+    }
+  })
   it('shows the results, opens the reader and restores focus',async()=>{
     openPage('/impact')
     await screen.findByText('14,000 → 31,000+')
