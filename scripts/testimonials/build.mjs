@@ -5,9 +5,9 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 const assets=JSON.parse(await readFile(new URL('sources.json',import.meta.url),'utf8'))
 const dir='dist/testimonials'
 await mkdir(dir,{recursive:true})
-// Show original pixels only on the protected review branch. Keep release builds masked.
-const originalPreview=process.env.VERCEL_ENV==='preview' &&
-  process.env.VERCEL_GIT_COMMIT_REF==='preview/two-page-portfolio'
+// Publish verified originals in production and on the original review branch.
+const originalImages=process.env.VERCEL_ENV==='production' ||
+  (process.env.VERCEL_ENV==='preview' && process.env.VERCEL_GIT_COMMIT_REF==='preview/two-page-portfolio')
 // Rectangles are [top, bottom, left, right] percentages of the reviewed original.
 // Verify each source before generating either version.
 async function prepare({file,sha256,masks},index){
@@ -16,7 +16,7 @@ async function prepare({file,sha256,masks},index){
   const input=Buffer.from(await response.arrayBuffer())
   if(createHash('sha256').update(input).digest('hex')!==sha256)throw new Error('New review required for '+(index+1))
   const source=sharp(input)
-  if(originalPreview){
+  if(originalImages){
     const output=await source.webp({lossless:true}).toBuffer()
     const [before,after]=await Promise.all([input,output].map(data=>sharp(data).toColourspace('srgb').ensureAlpha().raw().toBuffer()))
     if(!before.equals(after))throw new Error('Pixel mismatch for '+(index+1))
@@ -33,4 +33,4 @@ async function prepare({file,sha256,masks},index){
 for(let i=0;i<assets.length;i+=5){
   await Promise.all(assets.slice(i,i+5).map((item,j)=>item && prepare(item,i+j)))
 }
-console.log(originalPreview?'Verified original testimonial pixels:':'Verified and prepared testimonials:',assets.filter(Boolean).length)
+console.log(originalImages?'Verified original testimonial pixels:':'Verified and prepared testimonials:',assets.filter(Boolean).length)
